@@ -1,9 +1,9 @@
 import BatchSize from "./BatchSize";
 import { planFor } from "../pages/brewSteps";
 import { useRememberBrew, useBrewLink, ratioText } from "../lib/useBrewLink";
-import { calculateBrew, type BrewInput } from "../lib/brew";
+import { portionSummary, calculateBrew, type BrewInput } from "../lib/brew";
 import { FiCopy, FiCheck } from "react-icons/fi";
-import { useState, useEffect } from "react";
+import { useRef, useState, useEffect } from "react";
 import { posthog } from "../lib/posthog";
 import type { CoffeeRatioCalculatorContent } from "../seo/coffeeRatioCalculator";
 
@@ -76,16 +76,31 @@ export default function CoffeeRatioCalculator({
     content.methods.find((method) => method.id === methodId) ?? defaultMethod;
   const [capacity, setCapacity] = useState(initial?.capacity ?? "");
   const plan = planFor(activeMethod.recipePath, coffee, water, capacity);
-  const query = valid
-    ? new URLSearchParams({
-        method: methodId,
-        coffee,
-        water,
-        field: input.field,
-        ratio,
-        ...(capacity ? { capacity } : {}),
-      }).toString()
-    : "";
+  const preferences = useRef(
+    new Map<string, { ratio: string; capacity: string }>(),
+  );
+  useEffect(() => {
+    if (!validRatio || !plan.valid) return;
+    const settings = { ratio, capacity };
+    preferences.current.set(methodId, settings);
+    try {
+      sessionStorage.setItem("brew:" + methodId, JSON.stringify(settings));
+    } catch {
+      // The in-memory preferences still work when browser storage is disabled.
+    }
+  }, [methodId, ratio, capacity, validRatio, plan.valid]);
+
+  const query =
+    valid && plan.valid
+      ? new URLSearchParams({
+          method: methodId,
+          coffee,
+          water,
+          field: input.field,
+          ratio,
+          ...(capacity ? { capacity } : {}),
+        }).toString()
+      : "";
   useRememberBrew(query);
   const labels = content.calculator;
   const summary = valid
@@ -98,14 +113,10 @@ export default function CoffeeRatioCalculator({
     : "";
   const copiedRecipe =
     plan.count > 1
-      ? summary +
-        " · " +
-        plan.count +
-        (en ? " batches of " : " tandas de ") +
-        plan.coffee +
-        (en ? " g coffee + " : " g de café + ") +
-        plan.water +
-        (en ? " g water" : " g de agua")
+      ? [
+          summary,
+          ...plan.groups.map((group) => portionSummary(group, en)),
+        ].join("\n")
       : summary;
   const [announcement, setAnnouncement] = useState(summary);
   useEffect(() => {
@@ -115,14 +126,32 @@ export default function CoffeeRatioCalculator({
 
   function selectMethod(method: typeof defaultMethod) {
     if (method.id === methodId) return;
-    setCapacity("");
+    let saved = preferences.current.get(method.id);
+    if (!saved) {
+      try {
+        const entry = JSON.parse(
+          sessionStorage.getItem("brew:" + method.id) ?? "null",
+        );
+        if (
+          typeof entry?.ratio === "string" &&
+          typeof entry.capacity === "string" &&
+          Number(entry.ratio) >= 10 &&
+          Number(entry.ratio) <= 20
+        )
+          saved = entry;
+      } catch {
+        // Use the published recipe if no saved settings can be read.
+      }
+    }
+    const nextRatio = saved?.ratio ?? String(method.ratio);
+    setCapacity(saved?.capacity ?? "");
     setMethodId(method.id);
-    setRatio(String(method.ratio));
-    const next = calculateBrew(input, method.ratio);
+    setRatio(nextRatio);
+    const next = calculateBrew(input, Number(nextRatio));
     posthog.capture("calculator_method_selected", {
       locale: content.lang,
       method: method.id,
-      ratio: method.ratio,
+      ratio: Number(nextRatio),
       coffee_grams: next.valid ? Number(next.coffee) : 0,
       water_grams: next.valid ? Number(next.water) : 0,
     });
@@ -277,27 +306,27 @@ export default function CoffeeRatioCalculator({
             <>
               <h2 className="font-h3 text-h3 text-ink">{labels.resultTitle}</h2>
               <p className="font-body-lg text-body-lg text-ink">{summary}</p>
-              {(Number(water) > plan.base ||
-                !!capacity ||
-                activeMethod.id === "aeropress") && (
-                <BatchSize
-                  en={en}
-                  plan={plan}
-                  value={capacity}
-                  onChange={setCapacity}
-                />
-              )}
-              <a
-                className="timed-link underline"
-                href={activeMethod.recipePath + "?" + query + "#steps"}
-              >
-                {en ? "View timed steps" : "Ver pasos con tiempos"}
-              </a>
-              <CopyRecipe
-                key={copiedRecipe}
-                summary={copiedRecipe}
-                en={content.lang === "en"}
+              <BatchSize
+                en={en}
+                plan={plan}
+                value={capacity}
+                onChange={setCapacity}
               />
+              {plan.valid && (
+                <>
+                  <a
+                    className="timed-link underline"
+                    href={activeMethod.recipePath + "?" + query + "#steps"}
+                  >
+                    {en ? "View timed steps" : "Ver pasos con tiempos"}
+                  </a>
+                  <CopyRecipe
+                    key={copiedRecipe}
+                    summary={copiedRecipe}
+                    en={content.lang === "en"}
+                  />
+                </>
+              )}
             </>
           )}
           <a className="timed-link underline" href={en ? "/en/blog" : "/blog"}>

@@ -11,7 +11,7 @@ export function useBrewLink() {
 }
 
 export function ratioText(ratio: number) {
-  return String(Number(ratio.toFixed(3)));
+  return String(Number(ratio.toFixed(1)));
 }
 
 const change = "brewchange";

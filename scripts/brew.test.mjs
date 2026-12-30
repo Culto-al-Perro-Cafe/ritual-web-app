@@ -76,19 +76,27 @@ test("AeroPress preset and recipe use the same exact ratio", () => {
   );
 });
 test("split oversized brews without exceeding usable capacity", () => {
-  assert.deepEqual(batchPlan("30", "450", 230), {
-    count: 2,
-    coffee: "15",
-    water: "225",
-  });
-  assert.deepEqual(batchPlan("30", "450", 450), {
-    count: 1,
-    coffee: "30",
-    water: "450",
-  });
-  const thirds = batchPlan("30", "460", 180);
-  assert.equal(thirds.count, 3);
-  assert.equal(thirds.water, "153.33");
+  assert.deepEqual(batchPlan("30", "450", 230).groups, [
+    { from: 1, to: 2, coffee: "15", water: "225" },
+  ]);
+  assert.equal(batchPlan("30", "450", 450).count, 1);
+  assert.equal(batchPlan("30", "450", 0).groups.length, 0);
+  assert.deepEqual(batchPlan("30", "460", 180).groups, [
+    { from: 1, to: 2, coffee: "10", water: "153.3" },
+    { from: 3, to: 3, coffee: "10", water: "153.4" },
+  ]);
+});
+test("rounding distributes spare tenths without losing water or exceeding capacity", () => {
+  for (const target of [400, 400.25, 460, 721, 865.9]) {
+    for (const limit of [100, 150, 200, 240, Infinity]) {
+      const { groups } = batchPlan("31.3", String(target), limit);
+      const sum = (field) =>
+        groups.reduce((n, g) => n + (g.to - g.from + 1) * Number(g[field]), 0);
+      assert.ok(Math.abs(sum("water") - target) < 1e-7);
+      assert.ok(Math.abs(sum("coffee") - 31.3) < 1e-7);
+      assert.ok(groups.every((g) => Number(g.water) <= limit));
+    }
+  }
 });
 test("recipe links keep the manual water, ratio and brewer capacity", () => {
   const brew = parseBrewLink(

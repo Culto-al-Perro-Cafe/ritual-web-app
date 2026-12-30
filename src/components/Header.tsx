@@ -1,3 +1,4 @@
+import { calculatorHref } from "../pages/brewSteps";
 import { useBrewSuffix } from "../lib/useBrewLink";
 import { useEffect, useRef } from "react";
 import { FiMenu } from "react-icons/fi";
@@ -35,6 +36,7 @@ export default function Header({
     };
   }, []);
 
+  const isHome = path === home;
   const links = [
     [
       en ? "/coffee-to-water-ratio-calculator" : "/calculadora-cafe-agua",
@@ -44,7 +46,11 @@ export default function Header({
     [en ? "/en/contact" : "/contact", en ? "Contact" : "Contacto"],
   ];
   const items = links.map(([href, label]) => (
-    <a key={href} href={href} aria-current={path === href ? "page" : undefined}>
+    <a
+      key={href}
+      href={calculatorHref(href, path, suffix)}
+      aria-current={path === href ? "page" : undefined}
+    >
       {label}
     </a>
   ));
@@ -76,15 +82,30 @@ export default function Header({
       <a
         className="download"
         href={
-          ["/coffee-brewing-app", "/es/app-para-preparar-cafe"].includes(path)
-            ? "#download"
-            : home + "#download"
+          isHome
+            ? en
+              ? "/en/blog"
+              : "/blog"
+            : ["/coffee-brewing-app", "/es/app-para-preparar-cafe"].includes(
+                  path,
+                )
+              ? "#download"
+              : home + "#download"
         }
         onClick={() =>
-          posthog.capture("header download clicked", { location: "header" })
+          posthog.capture(
+            isHome ? "header recipes clicked" : "header download clicked",
+            { location: "header" },
+          )
         }
       >
-        {en ? "Download app" : "Descargar app"}
+        {isHome
+          ? en
+            ? "Recipes"
+            : "Recetas"
+          : en
+            ? "Download app"
+            : "Descargar app"}
       </a>
       <details ref={menu}>
         <summary aria-label={en ? "Menu" : "Menú"}>

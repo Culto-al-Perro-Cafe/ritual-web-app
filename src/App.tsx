@@ -44,7 +44,7 @@ function App({ path = getCurrentPath() }: AppProps) {
       <main className={home ? "home flex-grow" : "inner flex-grow"}>
         {page.render()}
       </main>
-      <Footer en={en} alternate={alternate} />
+      <Footer path={page.path} en={en} alternate={alternate} />
     </>
   );
 }

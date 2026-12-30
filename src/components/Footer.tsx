@@ -1,12 +1,15 @@
+import { calculatorHref } from "../pages/brewSteps";
 import { useBrewSuffix } from "../lib/useBrewLink";
 import { posthog } from "../lib/posthog";
 
 export default function Footer({
   en,
   alternate,
+  path,
 }: {
   en: boolean;
   alternate: string;
+  path: string;
 }) {
   const suffix = useBrewSuffix();
   const groups = en
@@ -82,7 +85,7 @@ export default function Footer({
         <nav key={group.title} aria-label={group.title}>
           <h2>{group.title}</h2>
           {group.links.map(([url, label]) => (
-            <a key={url} href={url}>
+            <a key={url} href={calculatorHref(url, path, suffix)}>
               {label}
             </a>
           ))}

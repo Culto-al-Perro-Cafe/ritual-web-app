@@ -1,6 +1,6 @@
 import { useState } from "react";
 import BatchSize from "../components/BatchSize";
-import { scalePour } from "../lib/brew";
+import { portionLabel, scalePour } from "../lib/brew";
 import { useBrewLink, useRememberBrew, ratioText } from "../lib/useBrewLink";
 import { brewSteps, planFor } from "./brewSteps";
 import { getAuthor, type AuthorId } from "../seo/authors";
@@ -63,18 +63,36 @@ export default function SeoArticlePage({ article }: SeoArticlePageProps) {
         capacity,
       )
     : null;
-  const query = brew
-    ? new URLSearchParams({
-        method: brew.method,
-        ...(capacity ? { capacity } : {}),
-        coffee: String(scaled?.coffee ?? brew.coffee),
-        water: String(scaled?.water ?? total),
-        ...(scaled
-          ? { ratio: String(scaled.ratio), field: scaled.input.field }
-          : {}),
-      })
-    : null;
+  const query =
+    brew && plan?.valid
+      ? new URLSearchParams({
+          method: brew.method,
+          ...(capacity ? { capacity } : {}),
+          coffee: String(scaled?.coffee ?? brew.coffee),
+          water: String(scaled?.water ?? total),
+          ...(scaled
+            ? { ratio: String(scaled.ratio), field: scaled.input.field }
+            : {}),
+        })
+      : null;
   useRememberBrew((scaled || changedCapacity) && query ? query.toString() : "");
+  const sections = article.sections.map((section) => (
+    <section className="space-y-4" key={section.title}>
+      <h2 className="font-h2 text-h2 leading-tight text-ink">
+        {section.title}
+      </h2>
+      <div className="space-y-4">
+        {section.body.map((paragraph) => (
+          <p
+            className="font-body-md text-body-md text-ink leading-8"
+            key={paragraph}
+          >
+            {paragraph}
+          </p>
+        ))}
+      </div>
+    </section>
+  ));
   return (
     <article className="reading max-w-5xl mx-auto px-6 py-xl space-y-8">
       <header className="border-b-3 border-ink pb-10 space-y-5">
@@ -136,7 +154,7 @@ export default function SeoArticlePage({ article }: SeoArticlePageProps) {
               {en ? "Jump to timed steps" : "Ir a los pasos con tiempos"}
             </a>
           )}
-          {article.relatedCalculator && (
+          {article.relatedCalculator && (!plan || plan.valid) && (
             <a
               href={article.relatedCalculator.href + (query ? "?" + query : "")}
               className="underline"
@@ -149,98 +167,108 @@ export default function SeoArticlePage({ article }: SeoArticlePageProps) {
       {brew && plan && (
         <section id="steps" tabIndex={-1}>
           <h2 className="font-h2 text-h2">
-            {en ? "Brew with" : "Prepara con"} {plan.coffee} g{" "}
-            {en ? "of coffee" : "de café"}
-            {plan.count > 1 ? (en ? " per batch" : " por tanda") : ""}
-          </h2>
-          {(capacity ||
-            Number(scaled?.water) > total ||
-            brew.method === "aeropress") && (
-            <BatchSize
-              en={en}
-              plan={plan}
-              value={capacity}
-              onChange={(value) => {
-                setChangedCapacity(true);
-                setCapacity(value);
-              }}
-            />
-          )}
-          {brew.method !== "v60" && (
-            <p>
-              <strong>{en ? "Before starting" : "Antes de empezar"}</strong> ·{" "}
-              {brew.method === "aeropress"
+            {!plan.valid
+              ? en
+                ? "Check batch size"
+                : "Revisa el tamaño de tanda"
+              : plan.count > 1
                 ? en
-                  ? "Heat water to 92–94 °C. Fit the paper filter, stand the AeroPress on a sturdy mug, add medium-fine grounds and zero the scale."
-                  : "Calienta el agua a 92–94 °C. Coloca el filtro de papel y apoya la AeroPress sobre una taza resistente. Añade café de molienda media fina y pon la báscula en cero."
+                  ? "Brew in " + plan.count + " batches"
+                  : "Prepara en " + plan.count + " tandas"
                 : en
-                  ? "Heat water to 92–95 °C. Remove the plunger, add coarse grounds to the press and zero the scale."
-                  : "Calienta el agua a 92–95 °C. Retira el émbolo, añade café de molienda gruesa a la prensa y pon la báscula en cero."}
-            </p>
+                  ? "Brew with " + plan.groups[0].coffee + " g of coffee"
+                  : "Prepara con " + plan.groups[0].coffee + " g de café"}
+          </h2>
+          <BatchSize
+            en={en}
+            plan={plan}
+            value={capacity}
+            onChange={(value) => {
+              setChangedCapacity(true);
+              setCapacity(value);
+            }}
+          />
+          {plan.valid && (
+            <>
+              {brew.method !== "v60" && (
+                <p>
+                  <strong>{en ? "Before starting" : "Antes de empezar"}</strong>{" "}
+                  ·{" "}
+                  {brew.method === "aeropress"
+                    ? en
+                      ? "Heat water to 92–94 °C. Fit the paper filter, stand the AeroPress on a sturdy mug, add medium-fine grounds and zero the scale."
+                      : "Calienta el agua a 92–94 °C. Coloca el filtro de papel y apoya la AeroPress sobre una taza resistente. Añade café de molienda media fina y pon la báscula en cero."
+                    : en
+                      ? "Heat water to 92–95 °C. Remove the plunger, add coarse grounds to the press and zero the scale."
+                      : "Calienta el agua a 92–95 °C. Retira el émbolo, añade café de molienda gruesa a la prensa y pon la báscula en cero."}
+                </p>
+              )}
+              {brew.method === "v60" && (
+                <p>
+                  <strong>{en ? "Before starting" : "Antes de empezar"}</strong>{" "}
+                  ·{" "}
+                  {en
+                    ? "Heat water to 92–96 °C. Rinse the filter, discard the rinse water, add the grounds and zero the scale."
+                    : "Calienta el agua a 92–96 °C. Enjuaga el filtro, desecha el agua del enjuague, agrega el café y pon la báscula en cero."}
+                </p>
+              )}
+              <p>
+                {en
+                  ? "Keep the scale running. Each weight includes the water already poured."
+                  : "No reinicies la báscula. Cada peso incluye el agua que ya vertiste."}
+              </p>
+              {plan.groups.map((group) => (
+                <table className="steps-table" key={group.from}>
+                  <caption
+                    className={
+                      plan.count > 1 ? "text-left font-bold" : "sr-only"
+                    }
+                  >
+                    {plan.count > 1
+                      ? portionLabel(group, en) +
+                        " · " +
+                        group.coffee +
+                        (en ? " g coffee" : " g de café")
+                      : en
+                        ? "Timed brewing steps"
+                        : "Pasos y tiempos de preparación"}
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">#</th>
+                      <th scope="col">{en ? "Time" : "Tiempo"}</th>
+                      <th scope="col">{en ? "Total water" : "Agua total"}</th>
+                      <th scope="col">{en ? "Action" : "Acción"}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {brew.steps.map(([time, water, esAction, enAction], i) => (
+                      <tr key={time}>
+                        <th scope="row">{i + 1}</th>
+                        <td>{time}</td>
+                        <td>{scalePour(water, total, group.water)} g</td>
+                        <td>{en ? enAction : esAction}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              ))}{" "}
+            </>
           )}
-          {brew.method === "v60" && (
-            <p>
-              <strong>{en ? "Before starting" : "Antes de empezar"}</strong> ·{" "}
-              {en
-                ? "Heat water to 92–96 °C. Rinse the filter, discard the rinse water, add the grounds and zero the scale."
-                : "Calienta el agua a 92–96 °C. Enjuaga el filtro, desecha el agua del enjuague, agrega el café y pon la báscula en cero."}
-            </p>
-          )}
-          <p>
-            {en
-              ? "Keep the scale running. Each weight includes the water already poured."
-              : "No reinicies la báscula. Cada peso incluye el agua que ya vertiste."}
-          </p>
-          <table className="steps-table">
-            <caption className="sr-only">
-              {en ? "Timed brewing steps" : "Pasos y tiempos de preparación"}
-            </caption>
-            <thead>
-              <tr>
-                <th scope="col">#</th>
-                <th scope="col">{en ? "Time" : "Tiempo"}</th>
-                <th scope="col">{en ? "Total water" : "Agua total"}</th>
-                <th scope="col">{en ? "Action" : "Acción"}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {brew.steps.map(([time, water, esAction, enAction], i) => (
-                <tr key={time}>
-                  <th scope="row">{i + 1}</th>
-                  <td>{time}</td>
-                  <td>{scalePour(water, total, plan.water)} g</td>
-                  <td>{en ? enAction : esAction}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
         </section>
       )}
       <div className="guide-prose space-y-10">
-        {scaled && (
-          <p className="font-bold">
-            {en
-              ? "The table uses your amounts. The guide below describes the original recipe."
-              : "La tabla usa tus cantidades. La guía explica la receta original."}
-          </p>
+        {scaled || (plan && (plan.count > 1 || !plan.valid)) ? (
+          <details>
+            <summary>
+              {en ? "See the original recipe" : "Ver receta original"} ·{" "}
+              {brew?.coffee} g / {total} g
+            </summary>
+            <div className="space-y-10">{sections}</div>
+          </details>
+        ) : (
+          sections
         )}
-        {article.sections.map((section) => (
-          <section className="space-y-4" key={section.title}>
-            <h2 className="font-h2 text-h2 leading-tight text-ink">
-              {section.title}
-            </h2>
-            <div className="space-y-4">
-              {section.body.map((paragraph) => (
-                <p
-                  className="font-body-md text-body-md text-ink leading-8"
-                  key={paragraph}
-                >
-                  {paragraph}
-                </p>
-              ))}
-            </div>
-          </section>
-        ))}
       </div>
 
       <ArticleHelpfulFeedback

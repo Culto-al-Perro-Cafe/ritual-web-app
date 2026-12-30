@@ -104,9 +104,40 @@ export function planFor(
 ) {
   const steps = brewSteps[path]!.steps;
   const base = steps[steps.length - 1][1];
-  const limit =
-    Number(capacity) >= 1 && Number.isFinite(Number(capacity))
-      ? Number(capacity)
-      : base;
-  return { ...batchPlan(coffee, water, limit), base };
+  const pourOver = brewSteps[path]!.method === "v60";
+  const valid =
+    capacity === "" ||
+    (/^\d+(?:\.\d?)?$/.test(capacity) &&
+      Number.isFinite(Number(capacity)) &&
+      Number(capacity) >= 1);
+  const limit = capacity ? Number(capacity) : pourOver ? Infinity : base;
+  const plan = batchPlan(coffee, water, valid ? Math.max(1, limit) : 0);
+  return {
+    ...plan,
+    base,
+    pourOver,
+    tooSmall: valid && !plan.count,
+    valid: valid && plan.count > 0,
+  };
+}
+
+export function calculatorHref(href: string, path: string, suffix: string) {
+  if (
+    href !== "/coffee-to-water-ratio-calculator" &&
+    href !== "/calculadora-cafe-agua"
+  )
+    return href;
+  const query = suffix.split("#")[0];
+  if (query) return href + query;
+  const recipe = brewSteps[path];
+  if (!recipe) return href;
+  return (
+    href +
+    "?" +
+    new URLSearchParams({
+      method: recipe.method,
+      coffee: String(recipe.coffee),
+      water: String(recipe.steps[recipe.steps.length - 1][1]),
+    })
+  );
 }

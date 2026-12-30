@@ -39,12 +39,38 @@
 
 <body class="font-body-md text-body-md min-h-screen flex flex-col bg-brand-ivory text-brand-ink">
   <!-- Static pages contain the base recipe. Keep it hidden for custom brews. -->
-  <div id="brew-loading" role="status" hidden></div>
+  <section id="brew-loading" hidden>
+    <p role="status"></p>
+    <div hidden><button type="button"></button><a></a></div>
+  </section>
   <script>
+    // Recovery must work even if the application bundle cannot be downloaded.
     if (new URLSearchParams(location.search).has("method")) {
-      const message = document.getElementById("brew-loading");
-      message.textContent = document.documentElement.lang.startsWith("en") ? "Loading your recipe…" : "Cargando tu receta…";
-      message.hidden = false;
+      const panel = document.getElementById("brew-loading");
+      const en = document.documentElement.lang.startsWith("en");
+      const statusLine = panel.querySelector("p");
+      const retry = panel.querySelector("button");
+      const original = panel.querySelector("a");
+      const calculator = location.pathname.includes("calcu");
+      statusLine.textContent = en ? "Loading your recipe…" : "Cargando tu receta…";
+      retry.textContent = en ? "Retry" : "Reintentar";
+      retry.onclick = () => location.reload();
+      original.textContent = calculator
+        ? (en ? "Open default calculator" : "Abrir calculadora sin ajustes")
+        : (en ? "Open original recipe" : "Abrir receta original");
+      original.href = location.pathname;
+      panel.hidden = false;
+      function recover() {
+        if (panel.hidden) return;
+        statusLine.textContent = en
+          ? "Your custom brew hasn’t loaded. Retry with your amounts or open the page without adjustments."
+          : "No se ha cargado tu preparación. Reintenta con tus cantidades o abre la página sin ajustes.";
+        panel.querySelector("div").hidden = false;
+      }
+      window.addEventListener("error", (event) => {
+        if (event.target instanceof HTMLScriptElement && event.target.type === "module") recover();
+      }, true);
+      setTimeout(recover, 8000);
     }
   </script>
   <div id="root" class="flex-grow flex flex-col"></div>

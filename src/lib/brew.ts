@@ -54,12 +54,73 @@ export function parseBrewLink(search: string) {
 
 export const aeroRatio = 230 / 15;
 
+export type Portion = {
+  from: number;
+  to: number;
+  coffee: string;
+  water: string;
+};
+
+// Divide in tenths of a gram. The last batches get the spare tenths.
+// Group identical portions so even very large requests take constant space.
 export function batchPlan(coffee: string, water: string, capacity: number) {
-  const count = Math.max(1, Math.ceil(Number(water) / capacity));
-  // Round down so even a full batch never exceeds the stated limit.
-  const portion = (amount: string) =>
-    count === 1
-      ? amount
-      : String(Math.floor((Number(amount) / count) * 100) / 100);
-  return { count, coffee: portion(coffee), water: portion(water) };
+  const limit = Math.floor(capacity * 10);
+  const total = Math.ceil(Number(water) * 10);
+  const excess = total / 10 - Number(water);
+  const dose = Math.round(Number(coffee) * 10);
+  const count = Math.max(1, Math.ceil(total / limit));
+  const groups: Portion[] = [];
+  if (
+    limit < 10 ||
+    !Number.isSafeInteger(total) ||
+    !Number.isSafeInteger(dose) ||
+    !Number.isSafeInteger(count) ||
+    (count > 1 && dose < count)
+  )
+    return { count: 0, groups };
+  const split = (units: number) => count - (units % count);
+  const ends = [
+    ...new Set([
+      split(total),
+      split(dose),
+      count,
+      ...(count > 1 && excess > 0 ? [count - 1] : []),
+    ]),
+  ].sort((a, b) => a - b);
+  const amount = (units: number, end: number) =>
+    String((Math.floor(units / count) + Number(end > split(units))) / 10);
+  let from = 1;
+  for (const to of ends) {
+    groups.push({
+      from,
+      to,
+      coffee: count === 1 ? coffee : amount(dose, to),
+      water:
+        count === 1
+          ? water
+          : to === count && excess > 0
+            ? String(Number((Number(amount(total, to)) - excess).toFixed(8)))
+            : amount(total, to),
+    });
+    from = to + 1;
+  }
+  return { count, groups };
+}
+
+export function portionLabel(group: Portion, en: boolean) {
+  const { from, to } = group;
+  return from === to
+    ? (en ? "Batch " : "Tanda ") + from
+    : (en ? "Batches " : "Tandas ") + from + "–" + to;
+}
+
+export function portionSummary(group: Portion, en: boolean) {
+  return (
+    portionLabel(group, en) +
+    " · " +
+    group.coffee +
+    (en ? " g coffee + " : " g de café + ") +
+    group.water +
+    (en ? " g water" : " g de agua")
+  );
 }
