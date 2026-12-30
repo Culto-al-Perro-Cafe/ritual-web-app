@@ -1,0 +1,427 @@
+.timer {
+  position: relative;
+  aspect-ratio: 1487/1058;
+  background: #991909 url("../../assets/plates/enamel.png") repeat;
+  background-size: 55% auto;
+  color: #ffebc1;
+  border-radius: 4vw;
+  box-shadow:
+    inset 0 0.6vw 0.6vw -0.35vw #ffe0af99,
+    inset 0 -1vw 1vw #43050099;
+}
+.dial {
+  position: absolute;
+  left: 38.74%;
+  top: 9.45%;
+  width: 55.35%;
+  filter: drop-shadow(2vw 2.4vw 1.1vw #370400ba);
+}
+.dial img {
+  width: 100%;
+}
+@font-face {
+  font-family: Fredoka;
+  src: url("/fonts/fredoka-latin-wght-normal.woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Nunito;
+  src: url("/fonts/nunito-latin-wght-normal.woff2");
+  font-weight: 200 1000;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Special Gothic";
+  src: url("/fonts/special-gothic-latin-700-normal.woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+.mast,
+.timer {
+  font-family: Nunito, sans-serif;
+  color: #ffebc1;
+}
+.mast,
+.mast nav,
+.stores,
+.demo {
+  display: flex;
+  align-items: center;
+}
+.mast {
+  position: relative;
+  z-index: 3;
+  gap: 3vw;
+  padding: 1.6vw 3vw 1vw 4.45vw;
+  font-size: 1.83vw;
+  font-weight: 800;
+  line-height: 1;
+}
+.mast nav {
+  gap: 4.3vw;
+}
+.mast details {
+  display: none;
+}
+.mast a:hover,
+.mast [aria-current] {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.wordmark {
+  margin-right: auto;
+  font: 700 4.45vw/1.06 Fredoka;
+  letter-spacing: -0.026em;
+}
+.wordmark span {
+  border-bottom: 0.16em solid;
+  border-radius: 0 0 0.12em 0.7em;
+}
+.download {
+  background: #ffebc1;
+  color: #891508;
+  border-radius: 2em;
+  font: 900 1.62vw/1 Nunito;
+  letter-spacing: -0.035em;
+  padding: 0.51em 1.16em;
+  margin-top: 0.32vw;
+}
+.promise {
+  position: absolute;
+  inset: 17.6% auto auto 4.3%;
+  width: 36.3%;
+}
+.promise h1 {
+  font: 650 9.15vw/0.907 Fredoka;
+  letter-spacing: -0.022em;
+  margin-left: -0.045em;
+}
+.promise p {
+  font-weight: 800;
+  line-height: 1.12;
+  font-size: 2.17vw;
+  letter-spacing: -0.03em;
+  margin: 2.1vw 0 3.74vw;
+}
+.stores {
+  gap: 3%;
+  scroll-margin: 20vh;
+  width: 100%;
+}
+.stores a {
+  width: 47.5%;
+  display: block;
+  position: relative;
+  aspect-ratio: 3/1;
+}
+.stores a + a {
+  width: 49.5%;
+}
+.stores img {
+  width: 100%;
+  height: 100%;
+}
+.demo {
+  font-size: 2.02vw;
+  font-weight: 700;
+  gap: 0.55em;
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+  margin-top: 2.82vw;
+}
+.demo svg {
+  font-size: 1.85em;
+  stroke-width: 1.4;
+}
+.dial b,
+.dial span {
+  position: absolute;
+  left: 49.7%;
+  transform: translate(-50%, -50%);
+  line-height: 1;
+}
+.dial b {
+  top: 80.6%;
+  font: 700 4.2vw/1 "Special Gothic";
+  letter-spacing: 0.025em;
+}
+.dial span {
+  top: 89%;
+  font: 700 2vw/1 Fredoka;
+  color: #1b0e08;
+}
+.timer dialog {
+  width: min(90vw, 900px);
+  background: #24120c;
+  color: white;
+  margin: auto;
+  border-radius: 1rem;
+  overflow: hidden;
+}
+.timer dialog::backdrop {
+  background: #190800cc;
+}
+.timer dialog button {
+  padding: 1rem;
+  margin-left: auto;
+  display: block;
+}
+.timer iframe {
+  width: 100%;
+  aspect-ratio: 16/9;
+}
+.stores a + a img {
+  position: absolute;
+  height: 117%;
+  top: -8.5%;
+}
+.promise .stores {
+  margin-left: -0.13vw;
+  transform: translateY(-0.13vw);
+}
+.demo svg polygon {
+  fill: currentColor;
+}
+.promise .stores a:first-child {
+  transform: translate(0.18vw, -0.04vw);
+}
+.stores a:hover,
+.demo:hover,
+.demo:focus-visible {
+  color: white;
+  filter: brightness(1.16);
+}
+.timer:has(.demo:is(:hover, :focus-visible)) .dial b {
+  color: white;
+  text-shadow: 0 0 0.22em #ffa751;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dial b,
+  .stores a,
+  .demo,
+  .mast a {
+    transition:
+      filter 0.18s,
+      color 0.18s,
+      text-shadow 0.25s;
+  }
+  .timer:has(.demo:is(:hover, :focus-visible)) .dial img {
+    animation: cue 0.45s ease-out;
+  }
+  @keyframes cue {
+    25% {
+      transform: rotate(1deg);
+    }
+    55% {
+      transform: rotate(-0.6deg);
+    }
+    80% {
+      transform: rotate(0.2deg);
+    }
+  }
+}
+@media (max-width: 900px) {
+  .mast nav {
+    gap: 2vw;
+  }
+  .mast .wordmark,
+  #root > .mast .wordmark {
+    font-size: clamp(1.55rem, 5.6vw, 2.8rem);
+  }
+  .mast .download,
+  #root > .mast .download {
+    font-size: clamp(0.82rem, 2.8vw, 1rem);
+    padding: 0.8em 1em;
+  }
+  .mast,
+  #root > .mast {
+    padding: 1rem 5%;
+    gap: 3vw;
+  }
+  .mast > nav {
+    display: none;
+  }
+  .mast details {
+    display: block;
+  }
+  .mast summary {
+    display: grid;
+    place-items: center;
+    font-size: 1.6rem;
+    cursor: pointer;
+    width: 2.75rem;
+    margin-right: -0.375rem;
+    height: 2.75rem;
+    list-style: none;
+  }
+  .mast summary::-webkit-details-marker {
+    display: none;
+  }
+  .mast details nav {
+    position: absolute;
+    top: 96%;
+    right: 4%;
+    background: #fff2d2;
+    color: #681306;
+    box-shadow: 0 1rem 2rem #42060042;
+    border-radius: 1rem;
+    display: grid;
+    gap: 0;
+    min-width: 13rem;
+    padding: 0.55rem;
+    font-size: 1.12rem;
+  }
+  .mast details a {
+    padding: 0.95rem;
+  }
+  .mast details a:is(:hover, :focus-visible) {
+    background: #f8ddb6;
+    border-radius: 0.7rem;
+  }
+}
+@media (max-width: 760px) {
+  .timer {
+    aspect-ratio: auto;
+    border-radius: 0 0 8vw 8vw;
+    padding-bottom: 7vw;
+    background-size: 120vw auto;
+  }
+  .promise {
+    position: static;
+    width: auto;
+    padding: 6vw 5% 0;
+    text-align: center;
+  }
+  .promise h1 {
+    max-width: 10em;
+    margin: auto;
+    font-size: clamp(3rem, 13.1vw, 5.8rem);
+    line-height: 0.9;
+    letter-spacing: -0.025em;
+  }
+  .promise h1 br {
+    display: none;
+  }
+  .promise h1 .mobile-break {
+    display: block;
+  }
+  .promise p {
+    font-size: clamp(1.06rem, 4.6vw, 1.5rem);
+    max-width: 27em;
+    margin: 1.2rem auto;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+  }
+  .promise .stores {
+    max-width: 24rem;
+    margin: auto;
+    transform: none;
+  }
+  .demo {
+    margin: 1rem auto 0;
+    font-size: 1rem;
+    min-height: 2.75rem;
+  }
+  .dial {
+    position: relative;
+    inset: auto;
+    width: min(76vw, 24rem);
+    margin: 4vw auto 0;
+  }
+  .dial b {
+    font-size: min(5.8vw, 1.85rem);
+  }
+  .dial span {
+    font-size: min(3.15vw, 1rem);
+  }
+  .ritual {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .ritual img {
+    max-width: 17rem;
+    margin: auto;
+  }
+  .shortcuts {
+    gap: 0.75rem 1.25rem;
+    font-size: 0.94rem;
+  }
+  footer,
+  footer nav {
+    justify-content: flex-start;
+  }
+  .inner article dl {
+    grid-template-columns: 1fr 1fr;
+  }
+  .inner article dd {
+    font-size: 1.2rem;
+  }
+  .inner .py-xl {
+    padding-block: 2.25rem;
+  }
+  .inner .gap-xl {
+    gap: 2rem;
+  }
+  .inner .calculator button {
+    font-size: 0.85rem;
+    padding: 0.3rem;
+  }
+  .inner h2 {
+    font-size: clamp(1.7rem, 7vw, 2.4rem);
+  }
+}
+@media (max-width: 365px) {
+  .mast .download,
+  #root > .mast .download {
+    font-size: 0.75rem;
+    padding: 0.8em;
+  }
+  .mast .wordmark,
+  #root > .mast .wordmark {
+    font-size: 1.35rem;
+  }
+}
+.mobile-break {
+  display: none;
+}
+@media (min-width: 761px) {
+  .promise:lang(en) p {
+    max-width: 34vw;
+    font-size: 2.04vw;
+  }
+}
+/* Keep the phase label and demo visible on shorter laptop screens. */
+@media (min-width: 901px) and (min-aspect-ratio: 3/2) {
+  .timer {
+    height: clamp(55vw, 100svh, 66.67vw);
+    aspect-ratio: auto;
+    overflow: clip;
+  }
+  .dial {
+    container-type: inline-size;
+    width: clamp(42vw, 76svh, 51vw);
+    left: 68%;
+    transform: translateX(-50%);
+    top: 11%;
+  }
+  .dial b { font-size: 7.6cqw; }
+  .dial span { font-size: 3.7cqw; }
+  .promise {
+    top: 16%;
+    width: 38%;
+  }
+  .promise h1 {
+    font-size: clamp(7.8vw, 14svh, 9.15vw);
+  }
+  .promise p,
+  .promise:lang(en) p {
+    max-width: 36vw;
+    margin: 1.6vw 0 2.1vw;
+    font-size: 1.92vw;
+    line-height: 1.2;
+  }
+  .demo {
+    margin-top: 1.65vw;
+  }
+}

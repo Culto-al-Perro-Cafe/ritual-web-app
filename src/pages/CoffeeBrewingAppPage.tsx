@@ -1,3 +1,4 @@
+import {FiClock,FiSliders,FiChevronDown} from "react-icons/fi";
 import { coffeeBrewingAppContent, type CoffeeBrewingAppLocale } from "../seo/coffeeBrewingApp";
 
 function CtaLink({
@@ -63,40 +64,35 @@ export default function CoffeeBrewingAppPage({ locale = "en" }: CoffeeBrewingApp
             {content.hero.body}
           </p>
           <div className="flex flex-col sm:flex-row gap-4 pt-4">
-            <CtaLink>{content.hero.primaryCta}</CtaLink>
+            <CtaLink href={locale==="en"?"/en#download":"/#download"}>{content.hero.primaryCta}</CtaLink>
             <CtaLink href="#coffee-brew-journal" variant="secondary">
               {content.hero.secondaryCta}
             </CtaLink>
           </div>
         </div>
 
-        <div className="bg-brand-sand border-3 border-ink shadow-hard p-4 md:p-6 transform lg:translate-x-4 lg:translate-y-4">
-          <div className="bg-brand-white border-2 border-ink p-5 md:p-6 space-y-5">
+        <div className="bg-brand-sand shadow-hard p-6 md:p-9">
+          <div className="space-y-5">
             <div className="flex items-start justify-between gap-4 border-b-2 border-ink pb-4">
               <div>
-                <p className="font-label-bold text-label-bold uppercase text-brand-roast">
-                  {content.preview.label}
-                </p>
                 <h2 className="font-h3 text-[34px] leading-none text-ink mt-2">
                   {content.preview.title}
                 </h2>
               </div>
-              <span className="material-symbols-outlined text-[44px] text-brand-origin" aria-hidden="true">
-                timer
-              </span>
+              <FiClock className="text-[44px] text-brand-origin" aria-hidden="true"/>
             </div>
             <div className="grid grid-cols-2 gap-3">
-              <div className="border-2 border-ink bg-brand-ivory p-3">
+              <div className="py-2">
                 <p className="font-label-bold text-label-bold uppercase text-brand-roast">
                   {content.preview.coffeeLabel}
                 </p>
-                <p className="font-h3 text-h3 text-ink mt-1">15g</p>
+                <p className="font-h3 text-h3 text-ink mt-1">15 g</p>
               </div>
-              <div className="border-2 border-ink bg-brand-ivory p-3">
+              <div className="py-2">
                 <p className="font-label-bold text-label-bold uppercase text-brand-origin">
                   {content.preview.waterLabel}
                 </p>
-                <p className="font-h3 text-h3 text-ink mt-1">240g</p>
+                <p className="font-h3 text-h3 text-ink mt-1">240 g</p>
               </div>
             </div>
             <ol className="space-y-3">
@@ -139,9 +135,7 @@ export default function CoffeeBrewingAppPage({ locale = "en" }: CoffeeBrewingApp
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {content.scaling.examples.map((example) => (
               <div className="bg-brand-white border-2 border-ink shadow-hard p-5 space-y-3" key={example.title}>
-                <span className="material-symbols-outlined text-[34px] text-brand-roast" aria-hidden="true">
-                  scale
-                </span>
+                <FiSliders className="text-[34px] text-brand-roast" aria-hidden="true"/>
                 <h3 className="font-h3 text-h3 text-ink">{example.title}</h3>
                 <p className="font-body-md text-body-md text-ink leading-7">{example.body}</p>
               </div>
@@ -161,7 +155,7 @@ export default function CoffeeBrewingAppPage({ locale = "en" }: CoffeeBrewingApp
                 </p>
               ))}
               <div className="pt-2">
-                <CtaLink>{content.timer.cta}</CtaLink>
+                <CtaLink href={locale==="en"?"/en#download":"/#download"}>{content.timer.cta}</CtaLink>
               </div>
             </div>
             <div className="bg-brand-white border-3 border-ink shadow-hard p-5 md:p-6 space-y-4">
@@ -194,7 +188,7 @@ export default function CoffeeBrewingAppPage({ locale = "en" }: CoffeeBrewingApp
               </p>
             ))}
             <div className="pt-2">
-              <CtaLink>{content.journal.cta}</CtaLink>
+              <CtaLink href={locale==="en"?"/en#download":"/#download"}>{content.journal.cta}</CtaLink>
             </div>
           </div>
         </div>
@@ -259,9 +253,7 @@ export default function CoffeeBrewingAppPage({ locale = "en" }: CoffeeBrewingApp
             <details className="bg-brand-white border-2 border-ink shadow-hard p-5 group" key={faq.question}>
               <summary className="font-h3 text-h3 text-ink cursor-pointer list-none flex items-center justify-between gap-4">
                 <span>{faq.question}</span>
-                <span className="material-symbols-outlined text-brand-roast group-open:rotate-180 transition-transform" aria-hidden="true">
-                  expand_more
-                </span>
+                <FiChevronDown className="text-brand-roast group-open:rotate-180 transition-transform" aria-hidden="true"/>
               </summary>
               <p className="font-body-md text-body-md text-ink leading-8 mt-4">{faq.answer}</p>
             </details>
@@ -272,7 +264,7 @@ export default function CoffeeBrewingAppPage({ locale = "en" }: CoffeeBrewingApp
             {content.finalCta.title}
           </h2>
           <p className="font-body-lg text-body-lg max-w-3xl">{content.finalCta.body}</p>
-          <CtaLink variant="secondary">{content.finalCta.link}</CtaLink>
+          <CtaLink href={locale==="en"?"/en#download":"/#download"} variant="secondary">{content.finalCta.link}</CtaLink>
         </aside>
       </section>
     </article>

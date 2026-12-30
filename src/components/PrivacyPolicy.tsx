@@ -25,23 +25,55 @@ const sections = [
   },
 ];
 
-export default function PrivacyPolicy() {
+export default function PrivacyPolicy({ en = false }) {
   return (
     <section className="max-w-4xl mx-auto px-6 py-xl space-y-10">
       <div className="space-y-4 border-b-3 border-ink pb-8">
         <p className="font-label-bold text-label-bold uppercase text-brand-roast">
-          Última actualización: 7 de mayo de 2026
+          {en
+            ? "Last updated May 7, 2026"
+            : "Última actualización: 7 de mayo de 2026"}
         </p>
         <h1 className="font-h1 text-[48px] md:text-[64px] leading-none uppercase text-ink">
-          Política de Privacidad
+          {en ? "Privacy policy" : "Política de Privacidad"}
         </h1>
         <p className="font-body-lg text-body-lg text-ink">
-          En Ritual Café respetamos tu privacidad. Esta política explica de forma clara qué información manejamos y cómo protegemos tu experiencia dentro de la app.
+          {en
+            ? "This policy explains how Ritual Café handles information and protects your privacy in the app."
+            : "En Ritual Café respetamos tu privacidad. Esta política explica de forma clara qué información manejamos y cómo protegemos tu experiencia dentro de la app."}
         </p>
       </div>
 
       <div className="space-y-8">
-        {sections.map((section) => (
+        {(en
+          ? [
+              {
+                title: "1. Information we collect",
+                body: "Ritual Café does not collect, store or request personal data. You do not need to sign up, log in or share your name, email, location or contact information to use the app.",
+              },
+              {
+                title: "2. Local use",
+                body: "Brewing times, steps, ratios and preferences are designed to run locally on your device. Ritual Café does not send this information to its servers.",
+              },
+              {
+                title: "3. Analytics, tracking and advertising",
+                body: "Ritual Café uses TelemetryDeck for basic privacy-friendly analytics to understand app usage and improve it. This data is not used to identify you. Ritual Café does not track you for advertising, create advertising profiles or sell or rent personal information.",
+              },
+              {
+                title: "4. Third parties",
+                body: "TelemetryDeck provides analytics. The app does not share personal information for advertising. If we add features that require third-party services or data collection, we will update this policy before enabling them.",
+              },
+              {
+                title: "5. Children",
+                body: "Ritual Café is not designed to collect information from children and does not request personal data from any user.",
+              },
+              {
+                title: "6. Policy updates",
+                body: "We may update this policy to reflect changes in the app or legal requirements. The current version will always be available here.",
+              },
+            ]
+          : sections
+        ).map((section) => (
           <article className="space-y-3" key={section.title}>
             <h2 className="font-h3 text-h3 text-ink">{section.title}</h2>
             <p className="font-body-md text-body-md text-ink">{section.body}</p>
@@ -50,9 +82,13 @@ export default function PrivacyPolicy() {
       </div>
 
       <div className="bg-brand-sand border-2 border-ink shadow-hard p-6 space-y-3">
-        <h2 className="font-h3 text-h3 text-ink">Contacto</h2>
+        <h2 className="font-h3 text-h3 text-ink">
+          {en ? "Contact" : "Contacto"}
+        </h2>
         <p className="font-body-md text-body-md text-ink">
-          Si tienes preguntas sobre esta política de privacidad, puedes contactarnos a través de los canales oficiales de Ritual Café.
+          {en
+            ? "For questions about this privacy policy, contact us through the official Ritual Café channels."
+            : "Si tienes preguntas sobre esta política de privacidad, puedes contactarnos a través de los canales oficiales de Ritual Café."}
         </p>
       </div>
     </section>

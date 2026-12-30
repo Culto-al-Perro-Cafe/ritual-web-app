@@ -10,23 +10,43 @@
 
 @layer utilities {
   @keyframes coffee-cup {
-    0%, 100% { transform: rotate(0) translateY(0); }
-    35% { transform: rotate(-12deg) translateY(-3px); }
-    65% { transform: rotate(9deg) translateY(-1px); }
+    0%,
+    100% {
+      transform: rotate(0) translateY(0);
+    }
+    35% {
+      transform: rotate(-12deg) translateY(-3px);
+    }
+    65% {
+      transform: rotate(9deg) translateY(-1px);
+    }
   }
 
   @keyframes coffee-steam {
-    0%, 100% { transform: translateY(0); opacity: 0.6; }
-    50% { transform: translateY(-3px); opacity: 1; }
+    0%,
+    100% {
+      transform: translateY(0);
+      opacity: 0.6;
+    }
+    50% {
+      transform: translateY(-3px);
+      opacity: 1;
+    }
   }
 
   @keyframes feedback-thanks {
-    from { transform: translateY(5px) scale(0.96); opacity: 0; }
-    to { transform: translateY(0) scale(1); opacity: 1; }
+    from {
+      transform: translateY(5px) scale(0.96);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
   }
 
   .animate-coffee-cup {
-    animation: coffee-cup 650ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation: coffee-cup 650ms ease-out;
   }
 
   .animate-coffee-steam {
@@ -46,24 +66,334 @@
   }
 
   .border-ink {
-    border-color: #222222;
+    border-color: #351910;
   }
   .bg-ivory {
-    background-color: #faefdf;
+    background-color: #fff5df;
   }
   .bg-sand {
-    background-color: #f2dab2;
+    background-color: #f7dfb7;
   }
   .bg-roast {
-    background-color: #e4734c;
+    background-color: #a8200b;
   }
   .bg-origin {
-    background-color: #2da598;
+    background-color: #862811;
   }
   .text-ink {
-    color: #222222;
+    color: #351910;
   }
   .text-white {
     color: #ffffff;
   }
+}
+
+:root {
+  --cream: #ffebc1;
+  --red: #991a09;
+  --espresso: #351910;
+  --line: #6b331b38;
+  scrollbar-color: #a83b23 #ffecc8;
+  caret-color: var(--red);
+}
+::selection {
+  background: #f6bc59;
+  color: #2c130c;
+}
+:focus-visible {
+  outline: 3px solid #16799a;
+  outline-offset: 4px;
+}
+a,
+button,
+summary {
+  touch-action: manipulation;
+  text-underline-offset: 0.2em;
+}
+body {
+  font-weight: 550;
+}
+body > div#root > .mast,
+footer {
+  background: var(--red) url("../assets/plates/enamel.png") center/760px;
+  color: var(--cream);
+}
+#root > .mast {
+  padding: 1.4rem 5%;
+  font-size: clamp(1rem, 1.4vw, 1.45rem);
+  gap: 3vw;
+}
+#root > .mast .wordmark,
+footer .wordmark {
+  font-size: clamp(2rem, 3.5vw, 3.8rem);
+}
+#root > .mast .download {
+  font-size: 1em;
+  margin: 0;
+}
+footer,
+.shortcuts,
+footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem 2rem;
+  font-weight: 800;
+}
+footer {
+  padding: 3rem 5%;
+  justify-content: space-between;
+}
+footer nav {
+  max-width: 36rem;
+}
+footer a:hover,
+.shortcuts a:hover,
+.ritual a:hover {
+  text-decoration: underline;
+}
+.shortcuts {
+  padding: 1.25rem 5%;
+  border-bottom: 1px solid var(--line);
+  color: var(--red);
+}
+.ritual {
+  max-width: 72rem;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 6%;
+  padding: clamp(3rem, 6vw, 7rem) 1.5rem;
+}
+.ritual img {
+  width: 100%;
+  border-radius: 50%;
+}
+.ritual h2 {
+  font: 650 clamp(2.6rem, 5vw, 4.3rem) / 1 Fredoka;
+  letter-spacing: -0.03em;
+  margin-bottom: 1rem;
+}
+.ritual h3 {
+  font: 600 1.55rem/1.2 Fredoka;
+  color: var(--red);
+  margin-bottom: 0.3rem;
+}
+.ritual p,
+.inner .font-body-md {
+  font-size: 1.1rem;
+  line-height: 1.65;
+}
+.ritual div div {
+  margin-block: 1.2rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+}
+.ritual a {
+  color: var(--red);
+  font-weight: 900;
+  text-decoration: underline;
+}
+.home section[aria-labelledby] > div {
+  background: #f6dfb7;
+  border: none;
+  border-radius: 2rem;
+}
+.home section[aria-labelledby] a {
+  border: none;
+  border-radius: 3rem;
+  background: var(--red);
+  color: var(--cream);
+}
+.inner {
+  overflow-wrap: break-word;
+}
+.inner .uppercase {
+  text-transform: none;
+  letter-spacing: normal;
+}
+.inner :is(h1, h2, h3) {
+  letter-spacing: -0.023em;
+  font-weight: 620;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.inner h1 {
+  color: var(--red);
+  font-size: clamp(2.5rem, 5vw, 4.8rem);
+}
+.inner :is(.font-label-bold, label, summary) {
+  font-weight: 850;
+  line-height: 1.35;
+}
+.inner :is(.border-2,.border-3).border-ink {
+  border-color: var(--line);
+  border-width: 1px;
+}
+.inner :is(.border-y-3, .border-b-3) {
+  border-inline: 0;
+  border-top: 0;
+}
+.inner :is(.border-2, .border-3, .shadow-hard) {
+  border-radius: 1.25rem;
+}
+.inner :is(a, button).shadow-hard {
+  border-radius: 3rem;
+  letter-spacing: 0.005em;
+  font-weight: 850;
+  font-size: 1rem;
+}
+.inner :is(a, button).bg-brand-roast:hover,
+.home section[aria-labelledby] a:hover {
+  background: #711709;
+}
+.inner .bg-brand-white {
+  background: #fffdf5;
+}
+.inner .bg-brand-ink {
+  background: #411d13;
+}
+.inner .bg-brand-ink .text-brand-roast {
+  color: var(--cream);
+}
+.inner .bg-brand-ink .bg-brand-white .text-brand-roast {
+  color: var(--red);
+}
+.inner :is(input:not([type="range"]), textarea, select) {
+  border-radius: 0.85rem;
+}
+.inner img {
+  filter: none;
+}
+.inner article.max-w-5xl {
+  max-width: 55rem;
+}
+.inner article dl {
+  gap: 0;
+  background: var(--espresso);
+  color: var(--cream);
+  padding: 0.65rem;
+  border-radius: 1.3rem;
+}
+.inner article dl div {
+  background: none;
+  box-shadow: none;
+  border: none;
+}
+.inner article dl :is(dt, dd) {
+  color: inherit;
+}
+.inner article dl dt {
+  color: #ffc47f;
+}
+.inner article section p {
+  max-width: 69ch;
+}
+.inner .calculator {
+  background: var(--red) url("../assets/plates/enamel.png") center/cover;
+  padding: 0.75rem;
+  border-radius: 2rem;
+}
+.inner .calculator > div {
+  background: #ffebc9;
+  border-radius: 1.45rem;
+}
+.calculator fieldset div,
+.calculator label span.flex {
+  overflow: hidden;
+}
+.calculator label span.flex {
+  background: #fffaf0;
+}
+.calculator label span.flex:focus-within {
+  outline: 3px solid #16799a;
+}
+.inner .calculator button {
+  border-radius: 0;
+  font-size: 1rem;
+}
+.inner :is(input, textarea, select):focus {
+  --tw-ring-color: var(--red);
+  border-color: var(--red);
+}
+.inner details[open] {
+  border-color: var(--red);
+}
+.inner .grid > * {
+  min-width: 0;
+}
+.inner .bg-brand-roast.text-white {
+  color: #fff8ea;
+}
+.inner .bg-brand-ink .text-ink {
+  color: var(--cream);
+}
+.inner .bg-brand-ink .bg-brand-white .text-ink {
+  color: var(--espresso);
+}
+.inner form input[type="file"] {
+  max-width: 100%;
+  font-size: 1rem;
+}
+.inner .calculator fieldset {
+  min-width: 0;
+}
+.inner .calculator button:focus-visible {
+  outline-offset: -4px;
+}
+.inner .calculator button[aria-pressed="true"]:focus-visible {
+  outline-color: white;
+}
+.inner .calculator button[aria-pressed="true"] {
+  box-shadow: inset 0 3px 5px #470b0050;
+}
+
+.mast :focus-visible,
+.timer :focus-visible,
+footer :focus-visible {
+  outline-color: var(--cream);
+}
+.mast details nav :focus-visible {
+  outline-color: var(--red);
+  outline-offset: -3px;
+}
+.stores a {
+  border-radius: 0.6rem;
+}
+.mast .download,
+.timer dialog button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+}
+.mast .download:hover {
+  background: #fff9ec;
+  text-decoration: none;
+}
+.timer dialog button:hover {
+  color: var(--cream);
+}
+.calculator, .dial b, .inner article dl {
+  font-variant-numeric: tabular-nums;
+}
+.inner form li {
+  overflow-wrap: anywhere;
+}
+.inner form input::file-selector-button {
+  background: var(--espresso);
+  border: none;
+  border-radius: 2rem;
+  color: var(--cream);
+  font: inherit;
+  font-weight: 800;
+  padding: 0.5rem 0.85rem;
+  margin-right: 0.75rem;
+  cursor: pointer;
+}
+.inner form input::file-selector-button:hover {
+  background: var(--red);
 }

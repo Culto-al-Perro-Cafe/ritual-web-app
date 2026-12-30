@@ -41,14 +41,11 @@ type SeoArticlePageProps = {
 
 export default function SeoArticlePage({ article }: SeoArticlePageProps) {
   const author = getAuthor(article.authorId);
-  const locale = article.path.startsWith("/recipes/") ? "en" : "es";
+  const locale = !/^\/(recetas|guias)\//.test(article.path) ? "en" : "es";
 
   return (
     <article className="max-w-5xl mx-auto px-6 py-xl space-y-12">
       <header className="border-b-3 border-ink pb-10 space-y-5">
-        <p className="font-label-bold text-label-bold uppercase text-brand-roast">
-          {article.kicker}
-        </p>
         <h1 className="font-h1 text-[44px] md:text-[64px] leading-none uppercase text-ink">
           {article.title}
         </h1>
@@ -57,13 +54,13 @@ export default function SeoArticlePage({ article }: SeoArticlePageProps) {
         </p>
         <p className="font-label-bold text-label-bold uppercase text-ink">
           {article.bylinePrefix ?? "Por"}{" "}
-          <a className="text-brand-roast underline decoration-2 underline-offset-4" href={new URL(author.url).pathname}>{author.name}</a>
+          <a className="text-brand-roast underline decoration-2 underline-offset-4" href={locale==="en"?"/en/authors/jose-salcido":new URL(author.url).pathname}>{author.name}</a>
         </p>
       </header>
 
       <dl className="grid grid-cols-1 md:grid-cols-4 gap-4">
         {article.details.map((detail) => (
-          <div className="bg-brand-white border-2 border-ink shadow-hard p-4" key={detail.label}>
+          <div className="p-4" key={detail.label}>
             <dt className="font-label-bold text-label-bold uppercase text-brand-roast">
               {detail.label}
             </dt>
@@ -103,7 +100,7 @@ export default function SeoArticlePage({ article }: SeoArticlePageProps) {
         <p className="font-body-md text-body-md text-ink leading-8">{article.ctaBody}</p>
         <a
           className="inline-block bg-brand-roast text-white border-2 border-ink px-5 py-3 font-label-bold text-label-bold shadow-hard active:shadow-none active:translate-x-[2px] active:translate-y-[2px] transition-all uppercase"
-          href="/"
+          href={locale==="en"?"/en#download":"/#download"}
         >
           {article.ctaLabel ?? "Descargar Ritual Cafe"}
         </a>

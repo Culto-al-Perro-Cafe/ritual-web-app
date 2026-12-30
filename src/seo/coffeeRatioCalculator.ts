@@ -168,7 +168,7 @@ export const coffeeRatioCalculatorContent: Record<CoffeeRatioCalculatorLocale, C
         ratio: 16,
         label: "V60",
         note: "1:16 makes a clear, balanced cup. Try 1:15 for more intensity or 1:17 for a lighter cup.",
-        recipePath: "/recetas/v60",
+        recipePath: "/recipes/v60",
         recipeLabel: "See the V60 recipe",
       },
       {
@@ -184,7 +184,7 @@ export const coffeeRatioCalculatorContent: Record<CoffeeRatioCalculatorLocale, C
         ratio: 15,
         label: "French press",
         note: "1:15 keeps body and sweetness without making the immersion brew feel too heavy.",
-        recipePath: "/recetas/prensa-francesa",
+        recipePath: "/recipes/french-press",
         recipeLabel: "See the French press recipe",
       },
     ],

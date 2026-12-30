@@ -11,19 +11,31 @@ function getCurrentPath() {
     return "/";
   }
 
-  return window.location.pathname;
+  return window.location.pathname.replace(/^\/(?:dist\/)?index\.html$/, "/");
 }
 
 function App({ path = getCurrentPath() }: AppProps) {
   const page = findRoute(path);
+  const en = page.lang === "en";
+  const home = ["/", "/home", "/en"].includes(page.path);
+  const alternate = new URL(
+    page.alternateLanguages?.[en ? "es" : "en"] || (en ? "/" : "/en"),
+    "https://ritual.perro.cafe",
+  ).pathname;
 
   return (
     <>
-      <Header path={page.path} locale={page.lang === "en" ? "en" : "es"} />
-      <main className="flex-grow pt-24 pb-32">
+      {!home && (
+        <Header
+          alternate={alternate}
+          path={page.path}
+          locale={page.lang === "en" ? "en" : "es"}
+        />
+      )}
+      <main className={home ? "home flex-grow" : "inner flex-grow"}>
         {page.render()}
       </main>
-      <Footer />
+      <Footer en={en} alternate={alternate} />
     </>
   );
 }

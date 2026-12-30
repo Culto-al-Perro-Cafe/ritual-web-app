@@ -1,3 +1,4 @@
+import { englishGuides } from "./pages/englishGuides";
 import type { ReactElement } from "react";
 import PrivacyPolicy from "./components/PrivacyPolicy";
 import AuthorProfilePage from "./pages/AuthorProfilePage";
@@ -16,7 +17,10 @@ import {
   v60Article,
 } from "./pages/articles";
 import { getAuthor } from "./seo/authors";
-import { coffeeBrewingAppContent, coffeeBrewingAppJsonLd } from "./seo/coffeeBrewingApp";
+import {
+  coffeeBrewingAppContent,
+  coffeeBrewingAppJsonLd,
+} from "./seo/coffeeBrewingApp";
 import { coffeeRatioCalculatorContent } from "./seo/coffeeRatioCalculator";
 import { blogPostingSchema, personSchema, webPageSchema } from "./seo/schema";
 import { DEFAULT_OG_IMAGE, absoluteUrl } from "./seo/site";
@@ -80,7 +84,8 @@ export const routes: SiteRoute[] = [
   {
     path: "/",
     title: "Ritual Cafe | Prepara cafe sin pensar",
-    description: "Una app para preparar cafe manual paso a paso con recetas, timer y proporciones claras.",
+    description:
+      "Una app para preparar cafe manual paso a paso con recetas, timer y proporciones claras.",
     canonicalUrl: absoluteUrl("/"),
     ogImage: absoluteUrl(DEFAULT_OG_IMAGE),
     render: () => <HomePage />,
@@ -88,7 +93,8 @@ export const routes: SiteRoute[] = [
   {
     path: "/home",
     title: "Ritual Cafe | Prepara cafe sin pensar",
-    description: "Una app para preparar cafe manual paso a paso con recetas, timer y proporciones claras.",
+    description:
+      "Una app para preparar cafe manual paso a paso con recetas, timer y proporciones claras.",
     canonicalUrl: absoluteUrl("/"),
     ogImage: absoluteUrl(DEFAULT_OG_IMAGE),
     robots: "noindex, follow",
@@ -130,7 +136,12 @@ export const routes: SiteRoute[] = [
         description: coffeeRatioCalculatorContent.es.description,
         url: absoluteUrl(coffeeRatioCalculatorContent.es.path),
         inLanguage: "es",
-        keywords: ["calculadora café agua", "ratio café agua", "proporción café V60", "Ritual Café"],
+        keywords: [
+          "calculadora café agua",
+          "ratio café agua",
+          "proporción café V60",
+          "Ritual Café",
+        ],
       }),
     ],
     render: () => <CoffeeRatioCalculatorPage locale="es" />,
@@ -151,7 +162,12 @@ export const routes: SiteRoute[] = [
         description: coffeeRatioCalculatorContent.en.description,
         url: absoluteUrl(coffeeRatioCalculatorContent.en.path),
         inLanguage: "en",
-        keywords: ["coffee to water ratio calculator", "coffee ratio", "V60 ratio", "Ritual Cafe"],
+        keywords: [
+          "coffee to water ratio calculator",
+          "coffee ratio",
+          "V60 ratio",
+          "Ritual Cafe",
+        ],
       }),
     ],
     render: () => <CoffeeRatioCalculatorPage locale="en" />,
@@ -256,7 +272,8 @@ export const routes: SiteRoute[] = [
   {
     path: "/privacidad",
     title: "Politica de Privacidad | Ritual Cafe",
-    description: "Conoce como Ritual Cafe maneja privacidad, analitica respetuosa y datos dentro de la app.",
+    description:
+      "Conoce como Ritual Cafe maneja privacidad, analitica respetuosa y datos dentro de la app.",
     canonicalUrl: absoluteUrl("/privacidad"),
     ogImage: absoluteUrl(DEFAULT_OG_IMAGE),
     render: () => <PrivacyPolicy />,
@@ -283,7 +300,90 @@ export const routes: SiteRoute[] = [
   },
 ];
 
-export const notFoundRoute = routes.find((route) => route.path === "/404") ?? routes[0];
+const englishPages: [string, string, string, string, ReactElement][] = [
+  [
+    "/",
+    "/en",
+    "Ritual Café | Coffee made simple",
+    "A guided coffee timer with sound, vibration and automatic ratios.",
+    <HomePage en />,
+  ],
+  [
+    "/blog",
+    "/en/blog",
+    "Coffee recipes and guides",
+    "Learn to brew with a V60, French press or AeroPress.",
+    <BlogPage en />,
+  ],
+  [
+    "/privacidad",
+    "/en/privacy",
+    "Privacy policy",
+    "How Ritual Café handles information in the app.",
+    <PrivacyPolicy en />,
+  ],
+  [
+    "/contact",
+    "/en/contact",
+    "Contact Ritual Café",
+    "Share feedback or ask for help with Ritual Café.",
+    <ContactPage en />,
+  ],
+  [
+    "/autores/jose-salcido",
+    "/en/authors/jose-salcido",
+    "Jose Salcido",
+    "Meet the author of the Ritual Café brewing guides.",
+    <AuthorProfilePage en />,
+  ],
+  [
+    "/404",
+    "/en/404",
+    "Page not found",
+    "Find a coffee guide or return home.",
+    <NotFoundPage en />,
+  ],
+];
+for (const [index, original] of [
+  v60Article,
+  frenchPressArticle,
+  ratiosGuideArticle,
+].entries()) {
+  const guide = englishGuides[index];
+  englishPages.push([
+    original.path,
+    guide.path,
+    guide.title,
+    guide.description,
+    <SeoArticlePage article={guide} />,
+  ]);
+}
+for (const [es, path, title, description, element] of englishPages) {
+  const spanish = routes.find((r) => r.path === es)!;
+  const alternateLanguages = {
+    es: absoluteUrl(es),
+    en: absoluteUrl(path),
+    "x-default": absoluteUrl(es),
+  };
+  spanish.alternateLanguages = alternateLanguages;
+  const guide = englishGuides.find((article) => article.path === path);
+  routes.push({
+    path,
+    title,
+    description,
+    alternateLanguages,
+    lang: "en",
+    canonicalUrl: absoluteUrl(path),
+    ogImage: absoluteUrl(DEFAULT_OG_IMAGE),
+    render: () => element,
+    structuredData: guide ? articleJsonLd(guide, "en") : undefined,
+    robots: spanish.robots,
+    includeInSitemap: spanish.includeInSitemap,
+  });
+}
+
+export const notFoundRoute =
+  routes.find((route) => route.path === "/404") ?? routes[0];
 
 export function normalizePath(pathname: string) {
   const cleanPath = pathname.replace(/\/$/, "") || "/";
@@ -292,5 +392,10 @@ export function normalizePath(pathname: string) {
 
 export function findRoute(pathname: string) {
   const cleanPath = normalizePath(pathname);
-  return routes.find((route) => route.path === cleanPath) ?? notFoundRoute;
+  return (
+    routes.find((route) => route.path === cleanPath) ??
+    (cleanPath.startsWith("/en/")
+      ? routes.find((r) => r.path === "/en/404")!
+      : notFoundRoute)
+  );
 }

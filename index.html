@@ -22,14 +22,13 @@
   <meta name="twitter:description" content="Prepara café sin pensar con Ritual Café." />
   <meta name="twitter:image" content="https://ritual.perro.cafe/og-image.png" />
   <meta name="twitter:image:alt" content="Ritual Café banner with pour-over coffee illustration." />
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
-    rel="stylesheet" />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;700&family=Courgette&family=Rokkitt:wght@400;700;900&display=swap"
-    rel="stylesheet" />
   <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RBJ7YVRR9E"></script>
   <script>
+    if (location.hostname === "ritual.perro.cafe") {
+      const analytics = document.createElement("script");
+      analytics.src = "https://www.googletagmanager.com/gtag/js?id=G-RBJ7YVRR9E";
+      document.head.appendChild(analytics);
+    }
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());

@@ -1,21 +1,55 @@
-export default function Footer() {
+import { posthog } from "../lib/posthog";
+export default function Footer({
+  en,
+  alternate,
+}: {
+  en: boolean;
+  alternate: string;
+}) {
+  const links = en
+    ? [
+        ["/coffee-brewing-app", "The app"],
+        ["/recipes/v60", "V60 recipe"],
+        ["/recipes/french-press", "French press"],
+        ["/guides/ratios", "Ratios"],
+        ["/coffee-to-water-ratio-calculator", "Calculator"],
+        ["/en/contact", "Contact"],
+        ["/en/blog", "Blog"],
+        ["/en/privacy", "Privacy"],
+      ]
+    : [
+        ["/es/app-para-preparar-cafe", "La app"],
+        ["/recetas/v60", "Receta V60"],
+        ["/recetas/prensa-francesa", "Prensa francesa"],
+        ["/guias/proporciones-molienda", "Proporciones"],
+        ["/calculadora-cafe-agua", "Calculadora"],
+        ["/contact", "Contacto"],
+        ["/blog", "Blog"],
+        ["/privacidad", "Privacidad"],
+      ];
   return (
-    <footer className="w-full py-12 px-8 flex flex-col md:flex-row justify-between items-center gap-8 bg-brand-sand border-t-3 border-ink">
-      <div className="text-xl font-black uppercase text-ink font-h3">
-        RITUAL CAFÉ
-      </div>
-      <div className="flex flex-wrap gap-6 font-serif italic text-sm text-ink">
-        <a className="no-underline opacity-80 hover:opacity-100 hover:text-brand-roast transition-colors" href="/recetas/v60">Receta V60</a>
-        <a className="no-underline opacity-80 hover:opacity-100 hover:text-brand-roast transition-colors" href="/recetas/prensa-francesa">Prensa francesa</a>
-        <a className="no-underline opacity-80 hover:opacity-100 hover:text-brand-roast transition-colors" href="/guias/proporciones-molienda">Proporciones</a>
-        <a className="no-underline opacity-80 hover:opacity-100 hover:text-brand-roast transition-colors" href="/calculadora-cafe-agua">Calculadora</a>
-        <a className="no-underline opacity-80 hover:opacity-100 hover:text-brand-roast transition-colors" href="/contact">Contacto</a>
-        <a className="no-underline opacity-80 hover:opacity-100 hover:text-brand-roast transition-colors" href="/blog">Blog</a>
-        <a className="no-underline opacity-80 hover:opacity-100 hover:text-brand-roast transition-colors" href="/privacidad">Privacidad</a>
-      </div>
-      <div className="font-serif italic text-sm text-ink opacity-80">
-        © 2026 RITUAL CAFÉ. CULTO AL PERRO CAFÉ.
-      </div>
+    <footer>
+      <a className="wordmark" href={en ? "/en" : "/"}>
+        <span>Ritual</span> Café
+      </a>
+      <nav>
+        {links.map(([url, label]) => (
+          <a key={url} href={url}>
+            {label}
+          </a>
+        ))}
+        <a href={alternate} lang={en ? "es" : "en"}>
+          {en ? "Español" : "English"}
+        </a>
+      </nav>
+      <a
+        href="https://perro.cafe"
+        onClick={() =>
+          posthog.capture("header store clicked", { location: "footer" })
+        }
+      >
+        © 2026 Culto al Perro Café
+      </a>
     </footer>
   );
 }

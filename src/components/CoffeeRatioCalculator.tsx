@@ -108,7 +108,7 @@ export default function CoffeeRatioCalculator({ content }: CoffeeRatioCalculator
   };
 
   return (
-    <section className="bg-brand-sand border-3 border-ink shadow-hard p-4 sm:p-6" aria-label={content.hero.title}>
+    <section className="calculator bg-brand-sand border-3 border-ink shadow-hard p-4 sm:p-6" aria-label={content.hero.title}>
       <div className="bg-brand-white border-2 border-ink p-4 sm:p-5 space-y-6">
         <fieldset>
           <legend className="font-label-bold text-label-bold uppercase text-brand-roast mb-3">
@@ -206,7 +206,7 @@ export default function CoffeeRatioCalculator({ content }: CoffeeRatioCalculator
           <p className="font-body-md text-body-md leading-7 text-ink">{content.calculator.resultBody}</p>
           <a
             className="inline-block w-full bg-brand-roast text-white border-2 border-ink px-5 py-4 text-center font-label-bold text-label-bold uppercase shadow-hard active:shadow-none active:translate-x-[2px] active:translate-y-[2px] transition-all no-underline focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-brand-origin"
-            href="/#download"
+            href={content.lang==="en"?"/en#download":"/#download"}
             onClick={handleCtaClick}
           >
             {content.calculator.cta}

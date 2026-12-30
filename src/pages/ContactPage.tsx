@@ -40,7 +40,7 @@ function fileToBase64(file: File): Promise<string> {
     const reader = new FileReader();
     reader.onload = () => {
       const value = typeof reader.result === "string" ? reader.result : "";
-      const [_, base64] = value.split(",");
+      const [, base64] = value.split(",");
       resolve(base64 || "");
     };
     reader.onerror = () => reject(new Error("No se pudo leer el archivo"));
@@ -52,7 +52,7 @@ function isAllowedImage(file: File) {
   return ALLOWED_TYPES.includes(file.type);
 }
 
-export default function ContactPage() {
+export default function ContactPage({ en = false }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [topic, setTopic] = useState(ALLOWED_TOPICS[0]);
@@ -72,29 +72,48 @@ export default function ContactPage() {
     setTopic(ALLOWED_TOPICS[0]);
     setMessage("");
     setFiles([]);
-    setStatusMessage("");
   }
 
   function handleFileChange(event: ChangeEvent<HTMLInputElement>) {
     const selected = Array.from(event.target.files ?? []);
     const invalidType = selected.find((file) => !isAllowedImage(file));
-    const oversizedFile = selected.find((file) => file.size > MAX_FILE_SIZE_BYTES);
+    const oversizedFile = selected.find(
+      (file) => file.size > MAX_FILE_SIZE_BYTES,
+    );
+
+    // A rejected replacement must never leave an earlier image queued.
+    if (invalidType || oversizedFile || selected.length > MAX_FILES) {
+      event.currentTarget.value = "";
+      setFiles([]);
+    }
 
     if (selected.length > MAX_FILES) {
       setStatus("error");
-      setStatusMessage(`Puedes adjuntar un máximo de ${MAX_FILES} imágenes.`);
+      setStatusMessage(
+        en
+          ? "Maximum number of images: " + MAX_FILES
+          : `Puedes adjuntar un máximo de ${MAX_FILES} imágenes.`,
+      );
       return;
     }
 
     if (invalidType) {
       setStatus("error");
-      setStatusMessage("Solo se permiten imágenes JPG, JPEG o PNG.");
+      setStatusMessage(
+        en
+          ? "Choose JPG or PNG images."
+          : "Solo se permiten imágenes JPG, JPEG o PNG.",
+      );
       return;
     }
 
     if (oversizedFile) {
       setStatus("error");
-      setStatusMessage("Cada imagen debe pesar 500 KB o menos.");
+      setStatusMessage(
+        en
+          ? "Each image must be 500 KB or smaller."
+          : "Cada imagen debe pesar 500 KB o menos.",
+      );
       return;
     }
 
@@ -113,7 +132,11 @@ export default function ContactPage() {
     if (invalidType) {
       setIsSending(false);
       setStatus("error");
-      setStatusMessage("Solo se permiten imágenes JPG, JPEG o PNG.");
+      setStatusMessage(
+        en
+          ? "Choose JPG or PNG images."
+          : "Solo se permiten imágenes JPG, JPEG o PNG.",
+      );
       return;
     }
 
@@ -121,38 +144,47 @@ export default function ContactPage() {
     if (oversizedFile) {
       setIsSending(false);
       setStatus("error");
-      setStatusMessage("Cada imagen debe pesar 500 KB o menos.");
+      setStatusMessage(
+        en
+          ? "Each image must be 500 KB or smaller."
+          : "Cada imagen debe pesar 500 KB o menos.",
+      );
       return;
     }
 
     if (files.length > MAX_FILES) {
       setIsSending(false);
       setStatus("error");
-      setStatusMessage(`Puedes adjuntar un máximo de ${MAX_FILES} imágenes.`);
+      setStatusMessage(
+        en
+          ? "Maximum number of images: " + MAX_FILES
+          : `Puedes adjuntar un máximo de ${MAX_FILES} imágenes.`,
+      );
       return;
     }
 
-    const attachments = await Promise.all(
-      files.map(async (file) => {
-        const data = await fileToBase64(file);
-        return {
-          filename: file.name,
-          mimeType: file.type || "image/jpeg",
-          size: file.size,
-          data,
-        };
-      }),
-    );
-
-    const payload: ContactPayload = {
-      name: name.trim(),
-      email: email.trim(),
-      topic: topic.trim(),
-      message: message.trim(),
-      attachments,
-    };
-
+    const form = event.currentTarget;
     try {
+      const attachments = await Promise.all(
+        files.map(async (file) => {
+          const data = await fileToBase64(file);
+          return {
+            filename: file.name,
+            mimeType: file.type || "image/jpeg",
+            size: file.size,
+            data,
+          };
+        }),
+      );
+
+      const payload: ContactPayload = {
+        name: name.trim(),
+        email: email.trim(),
+        topic: topic.trim(),
+        message: message.trim(),
+        attachments,
+      };
+
       const response = await fetch("/.netlify/functions/contact", {
         method: "POST",
         headers: {
@@ -167,14 +199,21 @@ export default function ContactPage() {
       }
 
       setStatus("success");
-      setStatusMessage("Gracias, te escribimos en cuanto podamos.");
+      setStatusMessage(
+        en
+          ? "Thanks! We will get back to you soon."
+          : "Gracias, te escribimos en cuanto podamos.",
+      );
       resetForm();
+      form.reset();
     } catch (error) {
       setStatus("error");
       setStatusMessage(
-        error instanceof Error
-          ? error.message
-          : "Error de conexión. Intenta de nuevo en unos minutos.",
+        en
+          ? "Could not send your message. Check your connection and try again."
+          : error instanceof Error
+            ? error.message
+            : "Error de conexión. Intenta de nuevo en unos minutos.",
       );
     } finally {
       setIsSending(false);
@@ -184,21 +223,28 @@ export default function ContactPage() {
   return (
     <section className="max-w-4xl mx-auto px-6 py-xl">
       <div className="bg-brand-sand border-3 border-ink shadow-hard p-6 md:p-8">
-        <p className="inline-flex bg-brand-origin text-white border-2 border-ink px-4 py-2 font-label-bold text-label-bold uppercase mb-6">
-          Contacto
-        </p>
         <h1 className="font-h1 text-[40px] md:text-[56px] leading-none uppercase text-ink mb-4">
-          Hablanos, te leemos
+          {en ? "Get in touch" : "Háblanos, te leemos"}
         </h1>
         <p className="font-body-lg text-body-lg text-ink max-w-2xl">
-          Si tienes feedback, preguntas o mejoras para Ritual Café, envíanos un mensaje.
-          También puedes compartir hasta {MAX_FILES} fotos JPG/PNG de {MAX_FILE_SIZE_BYTES / 1024} KB máximo cada una.
+          {en ? (
+            "Send us your feedback, questions or suggestions for Ritual Café."
+          ) : (
+            <>
+              Si tienes feedback, preguntas o mejoras para Ritual Café, envíanos
+              un mensaje. También puedes compartir hasta {MAX_FILES} fotos
+              JPG/PNG de {MAX_FILE_SIZE_BYTES / 1024} KB máximo cada una.
+            </>
+          )}
         </p>
 
         <form className="mt-8 space-y-5" onSubmit={handleSubmit}>
           <div>
-            <label className="mb-2 block font-label-bold text-label-bold uppercase" htmlFor="name">
-              Nombre
+            <label
+              className="mb-2 block font-label-bold text-label-bold uppercase"
+              htmlFor="name"
+            >
+              {en ? "Name" : "Nombre"}
             </label>
             <input
               id="name"
@@ -212,8 +258,11 @@ export default function ContactPage() {
           </div>
 
           <div>
-            <label className="mb-2 block font-label-bold text-label-bold uppercase" htmlFor="email">
-              Correo
+            <label
+              className="mb-2 block font-label-bold text-label-bold uppercase"
+              htmlFor="email"
+            >
+              {en ? "Email" : "Correo"}
             </label>
             <input
               id="email"
@@ -227,8 +276,11 @@ export default function ContactPage() {
           </div>
 
           <div>
-            <label className="mb-2 block font-label-bold text-label-bold uppercase" htmlFor="topic">
-              Tipo de mensaje
+            <label
+              className="mb-2 block font-label-bold text-label-bold uppercase"
+              htmlFor="topic"
+            >
+              {en ? "Message type" : "Tipo de mensaje"}
             </label>
             <select
               id="topic"
@@ -238,15 +290,26 @@ export default function ContactPage() {
             >
               {ALLOWED_TOPICS.map((item) => (
                 <option key={item} value={item}>
-                  {item}
+                  {en
+                    ? [
+                        "Feedback",
+                        "Question",
+                        "Bug report",
+                        "Help request",
+                        "Other",
+                      ][ALLOWED_TOPICS.indexOf(item)]
+                    : item}
                 </option>
               ))}
             </select>
           </div>
 
           <div>
-            <label className="mb-2 block font-label-bold text-label-bold uppercase" htmlFor="message">
-              Mensaje
+            <label
+              className="mb-2 block font-label-bold text-label-bold uppercase"
+              htmlFor="message"
+            >
+              {en ? "Message" : "Mensaje"}
             </label>
             <textarea
               id="message"
@@ -260,24 +323,32 @@ export default function ContactPage() {
           </div>
 
           <div>
-            <label className="mb-2 block font-label-bold text-label-bold uppercase" htmlFor="attachments">
-              Adjuntar imágenes (opcional)
+            <label
+              className="mb-2 block font-label-bold text-label-bold uppercase"
+              htmlFor="attachments"
+            >
+              {en ? "Attach images (optional)" : "Adjuntar imágenes (opcional)"}
             </label>
             <input
               id="attachments"
+              aria-describedby="attachment-hint"
               type="file"
               accept="image/jpeg,image/png"
               multiple
               className="w-full border-2 border-ink bg-brand-white px-4 py-3 font-body-md"
               onChange={handleFileChange}
             />
-            <p className="font-body-md text-body-md mt-2">
-              Máximo {MAX_FILES} archivos. JPG/JPEG/PNG. {MAX_FILE_SIZE_BYTES / 1024} KB máximo por imagen.
+            <p id="attachment-hint" className="font-body-md text-body-md mt-2">
+              {en
+                ? "Up to " + MAX_FILES + " JPG or PNG images, 500 KB each."
+                : "Máximo " +
+                  MAX_FILES +
+                  " archivos JPG o PNG de 500 KB cada uno."}
             </p>
             {!!files.length && (
               <ul className="mt-2 text-body-md">
-                {files.map((file) => (
-                  <li key={file.name}>
+                {files.map((file, index) => (
+                  <li key={index}>
                     {file.name} — {Math.round(file.size / 1024)} KB
                   </li>
                 ))}
@@ -294,7 +365,13 @@ export default function ContactPage() {
                 : "bg-brand-roast text-white hover:shadow-hard-hover active:shadow-none active:translate-x-[2px] active:translate-y-[2px]"
             }`}
           >
-            {isSending ? "Enviando..." : "Enviar mensaje"}
+            {en
+              ? isSending
+                ? "Sending…"
+                : "Send message"
+              : isSending
+                ? "Enviando..."
+                : "Enviar mensaje"}
           </button>
         </form>
 

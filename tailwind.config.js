@@ -34,7 +34,7 @@ export default {
         "secondary": "#a0401e",
         "secondary-container": "#fe875f",
         "outline-variant": "#c4c7c7",
-        "primary-container": "#222222",
+        "primary-container": "#351910",
         "surface-variant": "#e5e2e1",
         "on-primary-fixed-variant": "#474746",
         "tertiary-fixed-dim": "#6ad8ca",
@@ -55,11 +55,11 @@ export default {
         "on-primary-container": "#8a8989",
         "tertiary": "#000e0c",
         "surface-dim": "#ddd9d8",
-        "brand-ink": "#222222",
-        "brand-roast": "#e4734c",
-        "brand-origin": "#2da598",
-        "brand-sand": "#f2dab2",
-        "brand-ivory": "#faefdf",
+        "brand-ink": "#351910",
+        "brand-roast": "#a8200b",
+        "brand-origin": "#862811",
+        "brand-sand": "#f7dfb7",
+        "brand-ivory": "#fff5df",
         "brand-white": "#ffffff"
       },
       borderRadius: {
@@ -80,13 +80,13 @@ export default {
         "xl": "64px"
       },
       fontFamily: {
-        "body-lg": ["Josefin Sans", "sans-serif"],
-        "accent": ["Courgette", "cursive"],
-        "body-md": ["Josefin Sans", "sans-serif"],
-        "h1": ["Rokkitt", "serif"],
-        "h2": ["Rokkitt", "serif"],
-        "h3": ["Rokkitt", "serif"],
-        "label-bold": ["Josefin Sans", "sans-serif"]
+        "body-lg": ["Nunito", "sans-serif"],
+        "accent": ["Fredoka", "cursive"],
+        "body-md": ["Nunito", "sans-serif"],
+        "h1": ["Fredoka", "sans-serif"],
+        "h2": ["Fredoka", "sans-serif"],
+        "h3": ["Fredoka", "sans-serif"],
+        "label-bold": ["Nunito", "sans-serif"]
       },
       fontSize: {
         "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
@@ -98,8 +98,8 @@ export default {
         "label-bold": ["14px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "700"}]
       },
       boxShadow: {
-        "hard": "4px 4px 0px 0px #222222",
-        "hard-hover": "2px 2px 0px 0px #222222"
+        "hard": "0 5px 18px #60220010",
+        "hard-hover": "0 3px 8px #60220018"
       },
       borderWidth: {
         "2": "2px",

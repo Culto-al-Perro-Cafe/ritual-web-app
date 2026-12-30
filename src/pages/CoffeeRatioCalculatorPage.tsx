@@ -1,3 +1,4 @@
+import {FiChevronDown} from "react-icons/fi";
 import CoffeeRatioCalculator from "../components/CoffeeRatioCalculator";
 import v60Image from "../assets/v60.png";
 import {
@@ -20,7 +21,7 @@ export default function CoffeeRatioCalculatorPage({ locale }: CoffeeRatioCalcula
           <p className="font-body-lg text-body-lg leading-8 text-ink max-w-xl">{content.hero.body}</p>
           <div className="hidden lg:block h-48 max-w-sm border-3 border-ink bg-brand-sand p-3 shadow-hard">
             <img
-              alt="V60 coffee brewing over a scale"
+              alt={locale==="en"?"V60 coffee brewing over a scale":"V60 sobre una báscula"}
               className="h-full w-full border-2 border-ink object-cover object-center grayscale contrast-125"
               src={v60Image}
             />
@@ -62,7 +63,7 @@ export default function CoffeeRatioCalculatorPage({ locale }: CoffeeRatioCalcula
               <details className="bg-brand-white border-2 border-ink shadow-hard p-5 group" key={faq.question}>
                 <summary className="font-h3 text-h3 text-ink cursor-pointer list-none flex items-center justify-between gap-4">
                   <span>{faq.question}</span>
-                  <span className="material-symbols-outlined text-brand-roast group-open:rotate-180 transition-transform" aria-hidden="true">expand_more</span>
+                  <FiChevronDown className="text-brand-roast group-open:rotate-180 transition-transform" aria-hidden="true"/>
                 </summary>
                 <p className="font-body-md text-body-md leading-8 text-ink mt-4">{faq.answer}</p>
               </details>

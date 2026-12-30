@@ -1,0 +1,336 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-30T05:01:05.347Z",
+  "title": "Design System: Ritual Café",
+  "extensions": {
+    "colorMeta": {
+      "red": {
+        "role": "primary",
+        "displayName": "Red",
+        "canonical": "#991a09",
+        "tonalRamp": [
+          "oklch(15% 0.0328 31.0)",
+          "oklch(26% 0.0688 31.0)",
+          "oklch(38% 0.1262 31.0)",
+          "oklch(49% 0.1639 31.0)",
+          "oklch(61% 0.1475 31.0)",
+          "oklch(72% 0.1180 31.0)",
+          "oklch(84% 0.0688 31.0)",
+          "oklch(95% 0.0213 31.0)"
+        ]
+      },
+      "brand-roast": {
+        "role": "primary",
+        "displayName": "Brand roast",
+        "canonical": "#a8200b",
+        "tonalRamp": [
+          "oklch(15% 0.0348 31.5)",
+          "oklch(26% 0.0731 31.5)",
+          "oklch(38% 0.1340 31.5)",
+          "oklch(49% 0.1740 31.5)",
+          "oklch(61% 0.1566 31.5)",
+          "oklch(72% 0.1253 31.5)",
+          "oklch(84% 0.0731 31.5)",
+          "oklch(95% 0.0226 31.5)"
+        ]
+      },
+      "cream": {
+        "role": "neutral",
+        "displayName": "Cream",
+        "canonical": "#ffebc1",
+        "tonalRamp": [
+          "oklch(15% 0.0117 85.5)",
+          "oklch(26% 0.0246 85.5)",
+          "oklch(38% 0.0451 85.5)",
+          "oklch(49% 0.0586 85.5)",
+          "oklch(61% 0.0527 85.5)",
+          "oklch(72% 0.0422 85.5)",
+          "oklch(84% 0.0246 85.5)",
+          "oklch(95% 0.0076 85.5)"
+        ]
+      },
+      "espresso": {
+        "role": "neutral",
+        "displayName": "Espresso",
+        "canonical": "#351910",
+        "tonalRamp": [
+          "oklch(15% 0.0096 38.5)",
+          "oklch(26% 0.0201 38.5)",
+          "oklch(38% 0.0368 38.5)",
+          "oklch(49% 0.0478 38.5)",
+          "oklch(61% 0.0430 38.5)",
+          "oklch(72% 0.0344 38.5)",
+          "oklch(84% 0.0201 38.5)",
+          "oklch(95% 0.0062 38.5)"
+        ]
+      },
+      "brand-ivory": {
+        "role": "neutral",
+        "displayName": "Brand ivory",
+        "canonical": "#fff5df",
+        "tonalRamp": [
+          "oklch(15% 0.0062 86.5)",
+          "oklch(26% 0.0129 86.5)",
+          "oklch(38% 0.0237 86.5)",
+          "oklch(49% 0.0308 86.5)",
+          "oklch(61% 0.0277 86.5)",
+          "oklch(72% 0.0222 86.5)",
+          "oklch(84% 0.0129 86.5)",
+          "oklch(95% 0.0040 86.5)"
+        ]
+      },
+      "brand-sand": {
+        "role": "neutral",
+        "displayName": "Brand sand",
+        "canonical": "#f7dfb7",
+        "tonalRamp": [
+          "oklch(15% 0.0117 80.4)",
+          "oklch(26% 0.0246 80.4)",
+          "oklch(38% 0.0451 80.4)",
+          "oklch(49% 0.0586 80.4)",
+          "oklch(61% 0.0527 80.4)",
+          "oklch(72% 0.0422 80.4)",
+          "oklch(84% 0.0246 80.4)",
+          "oklch(95% 0.0076 80.4)"
+        ]
+      },
+      "reading-panel": {
+        "role": "neutral",
+        "displayName": "Reading panel",
+        "canonical": "#fffdf5",
+        "tonalRamp": [
+          "oklch(15% 0.0021 95.2)",
+          "oklch(26% 0.0045 95.2)",
+          "oklch(38% 0.0083 95.2)",
+          "oklch(49% 0.0107 95.2)",
+          "oklch(61% 0.0097 95.2)",
+          "oklch(72% 0.0077 95.2)",
+          "oklch(84% 0.0045 95.2)",
+          "oklch(95% 0.0014 95.2)"
+        ]
+      },
+      "action-ink": {
+        "role": "primary",
+        "displayName": "Action ink",
+        "canonical": "#891508",
+        "tonalRamp": [
+          "oklch(15% 0.0304 30.6)",
+          "oklch(26% 0.0638 30.6)",
+          "oklch(38% 0.1169 30.6)",
+          "oklch(49% 0.1519 30.6)",
+          "oklch(61% 0.1367 30.6)",
+          "oklch(72% 0.1093 30.6)",
+          "oklch(84% 0.0638 30.6)",
+          "oklch(95% 0.0197 30.6)"
+        ]
+      },
+      "action-hover": {
+        "role": "primary",
+        "displayName": "Action hover",
+        "canonical": "#711709",
+        "tonalRamp": [
+          "oklch(15% 0.0252 31.7)",
+          "oklch(26% 0.0530 31.7)",
+          "oklch(38% 0.0971 31.7)",
+          "oklch(49% 0.1262 31.7)",
+          "oklch(61% 0.1135 31.7)",
+          "oklch(72% 0.0908 31.7)",
+          "oklch(84% 0.0530 31.7)",
+          "oklch(95% 0.0164 31.7)"
+        ]
+      },
+      "action-text": {
+        "role": "neutral",
+        "displayName": "Action text",
+        "canonical": "#fff8ea",
+        "tonalRamp": [
+          "oklch(15% 0.0040 84.6)",
+          "oklch(26% 0.0084 84.6)",
+          "oklch(38% 0.0153 84.6)",
+          "oklch(49% 0.0199 84.6)",
+          "oklch(61% 0.0179 84.6)",
+          "oklch(72% 0.0143 84.6)",
+          "oklch(84% 0.0084 84.6)",
+          "oklch(95% 0.0026 84.6)"
+        ]
+      },
+      "focus": {
+        "role": "secondary",
+        "displayName": "Focus",
+        "canonical": "#16799a",
+        "tonalRamp": [
+          "oklch(15% 0.0196 226.8)",
+          "oklch(26% 0.0411 226.8)",
+          "oklch(38% 0.0754 226.8)",
+          "oklch(49% 0.0979 226.8)",
+          "oklch(61% 0.0881 226.8)",
+          "oklch(72% 0.0705 226.8)",
+          "oklch(84% 0.0411 226.8)",
+          "oklch(95% 0.0127 226.8)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "display",
+        "purpose": "Opening promise"
+      },
+      "h1": {
+        "displayName": "h1",
+        "purpose": "Inner page heading"
+      },
+      "h3": {
+        "displayName": "h3",
+        "purpose": "Guide preview title"
+      },
+      "body-md": {
+        "displayName": "body md",
+        "purpose": "Reading text"
+      },
+      "label-bold": {
+        "displayName": "label bold",
+        "purpose": "Form labels"
+      },
+      "readout": {
+        "displayName": "readout",
+        "purpose": "Timer digits"
+      }
+    },
+    "shadows": [
+      {
+        "name": "hard",
+        "value": "0 5px 18px #60220010",
+        "purpose": "Reading panel"
+      },
+      {
+        "name": "dial",
+        "value": "2vw 2.4vw 1.1vw #370400ba",
+        "purpose": "Dial drop shadow"
+      },
+      {
+        "name": "pressed",
+        "value": "inset 0 3px 5px #470b0050",
+        "purpose": "Selected method"
+      }
+    ],
+    "motion": [
+      {
+        "name": "cue",
+        "value": ".45s ease-out",
+        "purpose": "Demo focus and hover, motion allowed only"
+      },
+      {
+        "name": "feedback-thanks",
+        "value": "380ms ease-out",
+        "purpose": "Feedback acknowledgement"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact",
+        "value": "365px"
+      },
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "stack",
+        "value": "760px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "menu",
+        "value": "900px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Download",
+      "kind": "button",
+      "refersTo": "download",
+      "description": "Opens the store options.",
+      "html": "<a class=\"ds-download\" href=\"#download\">Descargar app</a>",
+      "css": ".ds-download{display:inline-block;border-radius:2em;color:#891508;background:var(--cream,#ffebc1);font:900 18px/1 Nunito,sans-serif;text-decoration:none;padding:.51em 1.16em;letter-spacing:-.035em}.ds-download:hover{text-decoration:underline;text-underline-offset:.18em} .ds-download:focus-visible{outline:3px solid #16799a;outline-offset:4px}.ds-download:active{filter:brightness(.95)}"
+    },
+    {
+      "name": "Read guide",
+      "kind": "button",
+      "refersTo": "guide-action",
+      "description": "Opens a recipe.",
+      "html": "<a class=\"ds-guide-action\" href=\"/recetas/v60\">Leer artículo</a>",
+      "css": ".ds-guide-action{display:inline-block;color:#fff8ea;background:#a8200b;padding:12px 20px;border-radius:3rem;font:850 16px/1.35 Nunito,sans-serif;text-decoration:none}.ds-guide-action:hover{background:#711709}.ds-guide-action:active{transform:translate(2px,2px)} .ds-guide-action:focus-visible{outline:3px solid #16799a;outline-offset:4px}.ds-guide-action:active{filter:brightness(.95)}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "Interior links on enamel red.",
+      "html": "<nav class=\"ds-navigation\"><a href=\"/calculadora-cafe-agua\">Calculadora</a><a href=\"/blog\" aria-current=\"page\">Blog</a><a href=\"/contact\">Contacto</a></nav>",
+      "css": ".ds-navigation{display:flex;gap:4.3vw;flex-wrap:wrap;padding:1.4rem 5%;background:var(--red,#991a09)}.ds-navigation a{color:var(--cream,#ffebc1);font:800 1rem/1 Nunito,sans-serif;text-decoration:none}.ds-navigation a:hover,.ds-navigation a[aria-current]{text-decoration:underline;text-underline-offset:.18em}.ds-navigation a:focus-visible{outline:3px solid #16799a;outline-offset:4px}.ds-navigation a:active{color:white} .ds-navigation:focus-visible{outline:3px solid #16799a;outline-offset:4px}.ds-navigation:active{filter:brightness(.95)}"
+    },
+    {
+      "name": "Brew weight",
+      "kind": "input",
+      "refersTo": "brew-input",
+      "description": "Weight and unit in a single field.",
+      "html": "<label class=\"ds-weight\">Café<span><input class=\"ds-brew-input\" type=\"number\" value=\"15.0\">g</span></label>",
+      "css": ".ds-weight{color:var(--espresso,#351910);font:850 14px/1.35 Nunito,sans-serif}.ds-weight span{display:flex;align-items:center;max-width:15rem;padding-right:1rem;border:1px solid #6b331b38;border-radius:1.25rem;background:#fffaf0;font:700 28px Fredoka,sans-serif}.ds-brew-input{min-width:0;flex:1;background:transparent;border:none;padding:12px 16px;border-radius:.85rem;font:700 36px Fredoka,sans-serif;color:inherit}.ds-brew-input:hover{cursor:text}.ds-weight span:focus-within{outline:3px solid #16799a} .ds-brew-input:focus-visible{outline:3px solid #16799a;outline-offset:4px}.ds-brew-input:active{filter:brightness(.95)}"
+    },
+    {
+      "name": "Recipe preview",
+      "kind": "card",
+      "refersTo": "guide",
+      "description": "Article and guide entry.",
+      "html": "<article class=\"ds-guide\"><h2>Receta de prensa francesa</h2><p>Una taza con cuerpo y menos sedimento.</p><a href=\"/recetas/prensa-francesa\">Leer artículo</a></article>",
+      "css": ".ds-guide{background:#fffdf5;color:var(--espresso,#351910);padding:24px;border:1px solid #6b331b38;border-radius:1.25rem;box-shadow:0 5px 18px #60220010;font:400 1.1rem/1.65 Nunito,sans-serif}.ds-guide h2{margin:0;font:620 24px/1.05 Fredoka,sans-serif}.ds-guide a{display:inline-block;color:#fff8ea;background:#a8200b;padding:12px 20px;border-radius:3rem;font:850 16px/1.35 Nunito,sans-serif;text-decoration:none}.ds-guide a:hover{background:#711709}.ds-guide a:focus-visible{outline:3px solid #16799a;outline-offset:4px}.ds-guide a:active{transform:translate(2px,2px)} .ds-guide:focus-visible{outline:3px solid #16799a;outline-offset:4px}.ds-guide:active{filter:brightness(.95)}"
+    },
+    {
+      "name": "Video demo",
+      "kind": "button",
+      "refersTo": "demo",
+      "description": "Opens the app walkthrough.",
+      "html": "<button class=\"ds-demo\"><svg aria-hidden=\"true\" width=\"30\" height=\"30\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" d=\"M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0\"/><path fill=\"currentColor\" d=\"M10 8v8l6-4z\"/></svg>Ver cómo funciona</button>",
+      "css": ".ds-demo{display:flex;align-items:center;gap:.55em;font:700 1rem Nunito,sans-serif;background:var(--red,#991a09);color:var(--cream,#ffebc1);border:0;padding:1rem;text-decoration:underline;text-underline-offset:.16em}.ds-demo:hover,.ds-demo:focus-visible{color:white} .ds-demo:focus-visible{outline:3px solid #16799a;outline-offset:4px}.ds-demo:active{filter:brightness(.95)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Kitchen timer",
+    "overview": "Red enamel, cream lettering and a recessed clock make a brewing cue easy to recognize. The dial combines a photograph of blooming coffee with a readable time and phase.\n\nRecipes and tools carry the same red through navigation, headings and controls. Warm ivory gives longer instructions and editable measurements a quiet surface. The coffee illustrations keep their original character.",
+    "keyCharacteristics": [
+      "A tactile red shell around warm, light surfaces.",
+      "Rounded headings and clearly separated measurements.",
+      "Localized labels rendered as live text."
+    ],
+    "rules": [
+      {
+        "name": "The Enamel Rule",
+        "body": "Keep the grain on the outer shell so instructions and editable values sit on quiet surfaces.",
+        "section": "colors"
+      },
+      {
+        "name": "The Readout Rule",
+        "body": "Render time and phase separately from the dial artwork so the phase can change language.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do keep both store badges together and use the localized artwork.",
+      "Do check Spanish accents and English line breaks at phone and desktop widths.",
+      "Do retain visible keyboard focus and respect reduced motion."
+    ],
+    "donts": [
+      "Don't bake the phase label into a photograph.",
+      "Don't put enamel texture behind long instructions.",
+      "Don't imply that the illustrated timer runs in the browser."
+    ]
+  }
+}
