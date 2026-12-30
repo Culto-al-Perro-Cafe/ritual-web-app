@@ -35,15 +35,6 @@ export default function HomePage({ en = false }) {
   return (
     <>
       <Hero en={en} />
-      <div className="shortcuts">
-        <a href={en ? "/" : "/en"} lang={en ? "es" : "en"}>
-          {en ? "Español" : "English"}
-        </a>
-        <a href={en ? "/en/contact" : "/contact"}>
-          {en ? "Questions? Contact us" : "¿Preguntas? Contáctanos"}
-        </a>
-        <a href="https://perro.cafe">{en ? "Coffee shop" : "Tienda de café"}</a>
-      </div>
       <section className="ritual">
         <img
           src={brew}

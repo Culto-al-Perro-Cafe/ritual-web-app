@@ -1,4 +1,5 @@
 import { posthog } from "../lib/posthog";
+
 export default function Footer({
   en,
   alternate,
@@ -6,49 +7,87 @@ export default function Footer({
   en: boolean;
   alternate: string;
 }) {
-  const links = en
+  const groups = en
     ? [
-        ["/coffee-brewing-app", "The app"],
-        ["/recipes/v60", "V60 recipe"],
-        ["/recipes/french-press", "French press"],
-        ["/guides/ratios", "Ratios"],
-        ["/coffee-to-water-ratio-calculator", "Calculator"],
-        ["/en/contact", "Contact"],
-        ["/en/blog", "Blog"],
-        ["/en/privacy", "Privacy"],
+        {
+          title: "Brewing guides",
+          links: [
+            ["/recipes/v60", "V60"],
+            ["/recipes/french-press", "French press"],
+            ["/recipes/aeropress-recipe", "AeroPress"],
+            ["/guides/ratios", "Ratios and grind"],
+          ],
+        },
+        {
+          title: "Explore",
+          links: [
+            ["/coffee-brewing-app", "The app"],
+            ["/coffee-to-water-ratio-calculator", "Calculator"],
+            ["/en/blog", "Blog"],
+          ],
+        },
+        {
+          title: "Support",
+          links: [
+            ["/en/contact", "Contact"],
+            ["/en/privacy", "Privacy"],
+          ],
+        },
       ]
     : [
-        ["/es/app-para-preparar-cafe", "La app"],
-        ["/recetas/v60", "Receta V60"],
-        ["/recetas/prensa-francesa", "Prensa francesa"],
-        ["/guias/proporciones-molienda", "Proporciones"],
-        ["/calculadora-cafe-agua", "Calculadora"],
-        ["/contact", "Contacto"],
-        ["/blog", "Blog"],
-        ["/privacidad", "Privacidad"],
+        {
+          title: "Guías de café",
+          links: [
+            ["/recetas/v60", "V60"],
+            ["/recetas/prensa-francesa", "Prensa francesa"],
+            ["/recetas/aeropress", "AeroPress"],
+            ["/guias/proporciones-molienda", "Proporciones y molienda"],
+          ],
+        },
+        {
+          title: "Explora",
+          links: [
+            ["/es/app-para-preparar-cafe", "La app"],
+            ["/calculadora-cafe-agua", "Calculadora"],
+            ["/blog", "Blog"],
+          ],
+        },
+        {
+          title: "Ayuda",
+          links: [
+            ["/contact", "Contacto"],
+            ["/privacidad", "Privacidad"],
+          ],
+        },
       ];
   return (
     <footer>
-      <a className="wordmark" href={en ? "/en" : "/"}>
-        <span>Ritual</span> Café
-      </a>
-      <nav>
-        {links.map(([url, label]) => (
-          <a key={url} href={url}>
-            {label}
-          </a>
-        ))}
-        <a href={alternate} lang={en ? "es" : "en"}>
-          {en ? "Español" : "English"}
+      <div className="footer-brand">
+        <a className="wordmark" href={en ? "/en" : "/"}>
+          <span>Ritual</span> Café
         </a>
-      </nav>
-      <a
-        href="https://perro.cafe"
-        onClick={() =>
-          posthog.capture("header store clicked", { location: "footer" })
-        }
-      >
-        © 2026 Culto al Perro Café
+        <a
+          href="https://perro.cafe"
+          onClick={() =>
+            posthog.capture("header store clicked", { location: "footer" })
+          }
+        >
+          {en ? "Coffee shop" : "Tienda de café"}
+        </a>
+        <small>© 2026 Culto al Perro Café</small>
+      </div>
+      {groups.map((group) => (
+        <nav key={group.title} aria-label={group.title}>
+          <h2>{group.title}</h2>
+          {group.links.map(([url, label]) => (
+            <a key={url} href={url}>
+              {label}
+            </a>
+          ))}
+        </nav>
+      ))}
+      <a className="footer-language" href={alternate} lang={en ? "es" : "en"}>
+        {en ? "Español" : "English"}
       </a>
     </footer>
   );

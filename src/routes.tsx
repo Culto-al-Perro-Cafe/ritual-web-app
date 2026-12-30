@@ -83,18 +83,18 @@ function articleJsonLd(article: typeof v60Article, inLanguage = "es") {
 export const routes: SiteRoute[] = [
   {
     path: "/",
-    title: "Ritual Cafe | Prepara cafe sin pensar",
+    title: "Ritual Café | Prepara café sin pensar",
     description:
-      "Una app para preparar cafe manual paso a paso con recetas, timer y proporciones claras.",
+      "Una app para preparar café manual paso a paso con recetas, timer y proporciones claras.",
     canonicalUrl: absoluteUrl("/"),
     ogImage: absoluteUrl(DEFAULT_OG_IMAGE),
     render: () => <HomePage />,
   },
   {
     path: "/home",
-    title: "Ritual Cafe | Prepara cafe sin pensar",
+    title: "Ritual Café | Prepara café sin pensar",
     description:
-      "Una app para preparar cafe manual paso a paso con recetas, timer y proporciones claras.",
+      "Una app para preparar café manual paso a paso con recetas, timer y proporciones claras.",
     canonicalUrl: absoluteUrl("/"),
     ogImage: absoluteUrl(DEFAULT_OG_IMAGE),
     robots: "noindex, follow",
@@ -103,19 +103,19 @@ export const routes: SiteRoute[] = [
   },
   {
     path: "/blog",
-    title: "Blog de café: recetas y guías | Ritual Cafe",
+    title: "Blog de café: recetas y guías | Ritual Café",
     description:
       "Encuentra recetas de café, guías de molienda y proporciones para preparar una taza más clara, dulce y repetible en casa.",
     canonicalUrl: absoluteUrl("/blog"),
     ogImage: absoluteUrl(DEFAULT_OG_IMAGE),
     structuredData: [
       webPageSchema({
-        name: "Blog de café: recetas y guías | Ritual Cafe",
+        name: "Blog de café: recetas y guías | Ritual Café",
         description:
           "Recetas de café, guías de molienda y proporciones para preparar mejor café en casa.",
         url: absoluteUrl("/blog"),
         inLanguage: "es",
-        keywords: ["recetas de café", "guías de café", "Ritual Cafe"],
+        keywords: ["recetas de café", "guías de café", "Ritual Café"],
       }),
     ],
     render: () => <BlogPage />,
@@ -166,7 +166,7 @@ export const routes: SiteRoute[] = [
           "coffee to water ratio calculator",
           "coffee ratio",
           "V60 ratio",
-          "Ritual Cafe",
+          "Ritual Café",
         ],
       }),
     ],
@@ -174,9 +174,9 @@ export const routes: SiteRoute[] = [
   },
   {
     path: "/recetas/v60",
-    title: "Receta V60 gratis paso a paso | Ritual Cafe",
+    title: "Receta V60 gratis paso a paso | Ritual Café",
     description:
-      "Aprende una receta V60 clara con ratio 1:16, molienda media fina, tiempos de vertido y ajustes para mejorar tu cafe filtrado.",
+      "Aprende una receta V60 clara con ratio 1:16, molienda media fina, tiempos de vertido y ajustes para mejorar tu café filtrado.",
     canonicalUrl: absoluteUrl("/recetas/v60"),
     ogImage: absoluteUrl(DEFAULT_OG_IMAGE),
     structuredData: articleJsonLd(v60Article),
@@ -184,9 +184,9 @@ export const routes: SiteRoute[] = [
   },
   {
     path: "/recetas/prensa-francesa",
-    title: "Receta de prensa francesa con menos sedimento | Ritual Cafe",
+    title: "Receta de prensa francesa con menos sedimento | Ritual Café",
     description:
-      "Prepara cafe en prensa francesa con cuerpo, dulzor y menos sedimento usando molienda gruesa, ratio 1:15 y reposo controlado.",
+      "Prepara café en prensa francesa con cuerpo, dulzor y menos sedimento usando molienda gruesa, ratio 1:15 y reposo controlado.",
     canonicalUrl: absoluteUrl("/recetas/prensa-francesa"),
     ogImage: absoluteUrl(DEFAULT_OG_IMAGE),
     structuredData: articleJsonLd(frenchPressArticle),
@@ -194,9 +194,9 @@ export const routes: SiteRoute[] = [
   },
   {
     path: "/guias/proporciones-molienda",
-    title: "Proporciones y molienda para cafe | Ritual Cafe",
+    title: "Proporciones y molienda para café | Ritual Café",
     description:
-      "Guia practica para elegir ratios, ajustar molienda y corregir cafe agrio, amargo, delgado o astringente en metodos manuales.",
+      "Guia practica para elegir ratios, ajustar molienda y corregir café agrio, amargo, delgado o astringente en metodos manuales.",
     canonicalUrl: absoluteUrl("/guias/proporciones-molienda"),
     ogImage: absoluteUrl(DEFAULT_OG_IMAGE),
     structuredData: articleJsonLd(ratiosGuideArticle),
@@ -215,7 +215,7 @@ export const routes: SiteRoute[] = [
   },
   {
     path: aeropressRecipeArticle.path,
-    title: "Easy AeroPress Recipe for Beginners | Ritual Cafe",
+    title: "Easy AeroPress Recipe for Beginners | Ritual Café",
     description: aeropressRecipeArticle.description,
     canonicalUrl: absoluteUrl(aeropressRecipeArticle.path),
     ogImage: absoluteUrl(DEFAULT_OG_IMAGE),
@@ -226,17 +226,17 @@ export const routes: SiteRoute[] = [
   },
   {
     path: "/autores/jose-salcido",
-    title: "Jose Salcido | Autor en Ritual Cafe",
+    title: "Jose Salcido | Autor en Ritual Café",
     description:
-      "Jose Salcido, CEO de Culto al Perro Cafe, escribe guias de cafe para Ritual Cafe.",
+      "Jose Salcido, CEO de Culto al Perro Café, escribe guías de café para Ritual Café.",
     canonicalUrl: absoluteUrl("/autores/jose-salcido"),
     ogImage: absoluteUrl(DEFAULT_OG_IMAGE),
     structuredData: [
       personSchema(joseSalcidoAuthor),
       webPageSchema({
-        name: "Jose Salcido | Autor en Ritual Cafe",
+        name: "Jose Salcido | Autor en Ritual Café",
         description:
-          "Jose Salcido, CEO de Culto al Perro Cafe, escribe guias de cafe para Ritual Cafe.",
+          "Jose Salcido, CEO de Culto al Perro Café, escribe guías de café para Ritual Café.",
         url: absoluteUrl("/autores/jose-salcido"),
         inLanguage: "es",
       }),
@@ -271,16 +271,16 @@ export const routes: SiteRoute[] = [
   },
   {
     path: "/privacidad",
-    title: "Politica de Privacidad | Ritual Cafe",
+    title: "Política de Privacidad | Ritual Café",
     description:
-      "Conoce como Ritual Cafe maneja privacidad, analitica respetuosa y datos dentro de la app.",
+      "Conoce cómo Ritual Café maneja privacidad, analítica respetuosa y datos dentro de la app.",
     canonicalUrl: absoluteUrl("/privacidad"),
     ogImage: absoluteUrl(DEFAULT_OG_IMAGE),
     render: () => <PrivacyPolicy />,
   },
   {
     path: "/contact",
-    title: "Contactanos | Ritual Cafe",
+    title: "Contáctanos | Ritual Café",
     description:
       "¿Tienes una pregunta, sugerencia o reporte? Escríbenos y te respondemos.",
     canonicalUrl: absoluteUrl("/contact"),
@@ -289,9 +289,9 @@ export const routes: SiteRoute[] = [
   },
   {
     path: "/404",
-    title: "Pagina no encontrada | Ritual Cafe",
+    title: "Página no encontrada | Ritual Café",
     description:
-      "La pagina que buscas no existe. Encuentra recetas de cafe, guias de proporcion y molienda, o vuelve al inicio de Ritual Cafe.",
+      "La página que buscas no existe. Encuentra recetas de café, guías de proporción y molienda, o vuelve al inicio de Ritual Café.",
     canonicalUrl: absoluteUrl("/404"),
     ogImage: absoluteUrl(DEFAULT_OG_IMAGE),
     robots: "noindex, follow",

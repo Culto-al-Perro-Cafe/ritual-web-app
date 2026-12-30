@@ -1,3 +1,4 @@
+import { brewSteps } from "./brewSteps";
 import { getAuthor, type AuthorId } from "../seo/authors";
 import ArticleHelpfulFeedback from "../components/ArticleHelpfulFeedback";
 
@@ -43,8 +44,10 @@ export default function SeoArticlePage({ article }: SeoArticlePageProps) {
   const author = getAuthor(article.authorId);
   const locale = !/^\/(recetas|guias)\//.test(article.path) ? "en" : "es";
 
+  const en = locale === "en";
+  const brew = brewSteps[article.path];
   return (
-    <article className="max-w-5xl mx-auto px-6 py-xl space-y-12">
+    <article className="reading max-w-5xl mx-auto px-6 py-xl space-y-8">
       <header className="border-b-3 border-ink pb-10 space-y-5">
         <h1 className="font-h1 text-[44px] md:text-[64px] leading-none uppercase text-ink">
           {article.title}
@@ -54,28 +57,95 @@ export default function SeoArticlePage({ article }: SeoArticlePageProps) {
         </p>
         <p className="font-label-bold text-label-bold uppercase text-ink">
           {article.bylinePrefix ?? "Por"}{" "}
-          <a className="text-brand-roast underline decoration-2 underline-offset-4" href={locale==="en"?"/en/authors/jose-salcido":new URL(author.url).pathname}>{author.name}</a>
+          <a
+            className="text-brand-roast underline"
+            href={
+              locale === "en"
+                ? "/en/authors/jose-salcido"
+                : new URL(author.url).pathname
+            }
+          >
+            {author.name}
+          </a>
         </p>
       </header>
 
-      <dl className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        {article.details.map((detail) => (
-          <div className="p-4" key={detail.label}>
-            <dt className="font-label-bold text-label-bold uppercase text-brand-roast">
-              {detail.label}
-            </dt>
-            <dd className="font-h3 text-h3 text-ink mt-2">{detail.value}</dd>
-          </div>
-        ))}
-      </dl>
+      <div className="space-y-4">
+        <dl className="grid grid-cols-1 md:grid-cols-4 gap-4">
+          {article.details.map((detail) => (
+            <div className="p-4" key={detail.label}>
+              <dt className="font-label-bold text-label-bold uppercase text-brand-roast">
+                {detail.label}
+              </dt>
+              <dd className="font-h3 text-h3 text-ink mt-2">{detail.value}</dd>
+            </div>
+          ))}
+        </dl>
 
-      <div className="space-y-10">
+        <nav
+          className="guide-links"
+          aria-label={en ? "Brewing tools" : "Herramientas de preparación"}
+        >
+          {brew && (
+            <a href="#steps" className="underline">
+              {en ? "Jump to timed steps" : "Ir a los pasos con tiempos"}
+            </a>
+          )}
+          {article.relatedCalculator && (
+            <a href={article.relatedCalculator.href} className="underline">
+              {article.relatedCalculator.label}
+            </a>
+          )}
+        </nav>
+      </div>
+      {brew && (
+        <section id="steps" tabIndex={-1}>
+          <h2 className="font-h2 text-h2">
+            {en ? "Brew with" : "Prepara con"} {brew.coffee} g{" "}
+            {en ? "of coffee" : "de café"}
+          </h2>
+          <p>
+            {en
+              ? "Keep the scale running. Each weight includes the water already poured."
+              : "No reinicies la báscula. Cada peso incluye el agua que ya vertiste."}
+          </p>
+          <table className="steps-table">
+            <caption className="sr-only">
+              {en ? "Timed brewing steps" : "Pasos y tiempos de preparación"}
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">{en ? "Time" : "Tiempo"}</th>
+                <th scope="col">{en ? "Total water" : "Agua total"}</th>
+                <th scope="col">{en ? "Action" : "Acción"}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {brew.steps.map(([time, water, esAction, enAction], i) => (
+                <tr key={time}>
+                  <th scope="row">{i + 1}</th>
+                  <td>{time}</td>
+                  <td>{water} g</td>
+                  <td>{en ? enAction : esAction}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      )}
+      <div className="guide-prose space-y-10">
         {article.sections.map((section) => (
           <section className="space-y-4" key={section.title}>
-            <h2 className="font-h2 text-h2 leading-tight text-ink">{section.title}</h2>
+            <h2 className="font-h2 text-h2 leading-tight text-ink">
+              {section.title}
+            </h2>
             <div className="space-y-4">
               {section.body.map((paragraph) => (
-                <p className="font-body-md text-body-md text-ink leading-8" key={paragraph}>
+                <p
+                  className="font-body-md text-body-md text-ink leading-8"
+                  key={paragraph}
+                >
                   {paragraph}
                 </p>
               ))}
@@ -84,23 +154,20 @@ export default function SeoArticlePage({ article }: SeoArticlePageProps) {
         ))}
       </div>
 
-      {article.relatedCalculator ? (
-        <aside className="border-2 border-ink bg-brand-ivory shadow-hard p-6 space-y-3">
-          <p className="font-body-md text-body-md text-ink leading-7">{article.relatedCalculator.body}</p>
-          <a className="font-label-bold text-label-bold uppercase text-brand-origin underline decoration-2 underline-offset-4" href={article.relatedCalculator.href}>
-            {article.relatedCalculator.label}
-          </a>
-        </aside>
-      ) : null}
-
-      <ArticleHelpfulFeedback articlePath={article.path} articleTitle={article.title} locale={locale} />
+      <ArticleHelpfulFeedback
+        articlePath={article.path}
+        articleTitle={article.title}
+        locale={locale}
+      />
 
       <aside className="bg-brand-sand border-2 border-ink shadow-hard p-6 md:p-8 space-y-3">
         <h2 className="font-h3 text-h3 text-ink">{article.ctaTitle}</h2>
-        <p className="font-body-md text-body-md text-ink leading-8">{article.ctaBody}</p>
+        <p className="font-body-md text-body-md text-ink leading-8">
+          {article.ctaBody}
+        </p>
         <a
           className="inline-block bg-brand-roast text-white border-2 border-ink px-5 py-3 font-label-bold text-label-bold shadow-hard active:shadow-none active:translate-x-[2px] active:translate-y-[2px] transition-all uppercase"
-          href={locale==="en"?"/en#download":"/#download"}
+          href={locale === "en" ? "/en#download" : "/#download"}
         >
           {article.ctaLabel ?? "Descargar Ritual Cafe"}
         </a>

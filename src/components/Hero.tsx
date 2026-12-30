@@ -5,37 +5,7 @@ import Header from "./Header";
 import { posthog } from "../lib/posthog";
 import "./timer.css";
 
-function Stores({ en = false }) {
-  return (
-    <div className="stores" id="download">
-      <a
-        href="https://apps.apple.com/us/app/ritual-caf%C3%A9/id6764177904"
-        onClick={() =>
-          posthog.capture("app store download clicked", { platform: "ios" })
-        }
-      >
-        <img
-          alt={en ? "Download on the App Store" : "Descargar en App Store"}
-          src={en ? "/stores/apple-en-us.svg" : "/stores/apple-es-mx.svg"}
-        />
-      </a>
-      <a
-        href="https://play.google.com/store/apps/details?id=cafe.perro.ritualcafe"
-        onClick={() =>
-          posthog.capture("google play download clicked", {
-            platform: "android",
-          })
-        }
-      >
-        <img
-          alt={en ? "Get it on Google Play" : "Descargar en Google Play"}
-          src={en ? "/stores/play-en.png" : "/stores/play-es-419.png"}
-        />
-      </a>
-    </div>
-  );
-}
-
+import Stores from "./Stores";
 export default function Hero({ en = false }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [playing, setPlaying] = useState(false);
@@ -65,7 +35,7 @@ export default function Hero({ en = false }) {
             ? "Ritual Café signals when to pour and when to wait with sound and vibration."
             : "Ritual Café te avisa con sonido y vibración cuándo verter el agua y cuándo esperar."}
         </p>
-        <Stores en={en} />
+        <Stores en={en} primary />
         <button
           className="demo"
           onClick={() => {
@@ -75,7 +45,7 @@ export default function Hero({ en = false }) {
           }}
         >
           <FiPlayCircle />
-          {demo}
+          <span>{demo}</span>
         </button>
       </div>
       <div className="dial">

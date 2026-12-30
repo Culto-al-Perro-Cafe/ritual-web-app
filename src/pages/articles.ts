@@ -44,14 +44,14 @@ export const v60Article: SeoArticle = {
       title: "Método paso a paso",
       body: [
         "Coloca 20 gramos de café en el filtro, nivela la cama y arranca el timer. Vierte 50 gramos de agua en 10 a 15 segundos para saturar todo el café. Espera hasta el segundo 40. Esta fase, llamada bloom, permite que el café libere gas y ayuda a que los siguientes vertidos extraigan de forma más pareja.",
-        "Del segundo 40 al 1:10, vierte hasta llegar a 160 gramos. Haz circulos pequeños al centro y evita llenar demasiado las paredes. Del 1:20 al 1:50, vierte hasta llegar a 240 gramos. Del 2:00 al 2:25, termina en 320 gramos. Da un movimiento suave al dripper o a la jarra para nivelar la cama y deja drenar.",
+        "Del segundo 40 al 1:10, vierte hasta llegar a 160 gramos. Haz círculos pequeños al centro y evita llenar demasiado las paredes. Del 1:20 al 1:50, vierte hasta llegar a 240 gramos. Del 2:00 al 2:25, termina en 320 gramos. Da un movimiento suave al dripper o a la jarra para nivelar la cama y deja drenar.",
         "El tiempo total ideal debe caer entre 2:45 y 3:15. Si terminas en 2:20 y la taza sabe ácida, muele más fino. Si termina arriba de 3:40 y sabe amarga o astringente, muele más grueso. Mantener los vertidos constantes te permite saber que el cambio viene de la molienda y no de una técnica distinta cada mañana.",
       ],
     },
     {
       title: "Cómo corregir la taza",
       body: [
-        "Si el café sabe agrio, salado o muy delgado, probablemente está subextraído. Muele más fino, sube un poco la temperatura o alarga el tiempo total. Cambia una sola variable por preparación para entender que funcionó. La V60 responde rápido a pequeños cambios, asi que no necesitas mover el molino demasiado.",
+        "Si el café sabe agrio, salado o muy delgado, probablemente está subextraído. Muele más fino, sube un poco la temperatura o alarga el tiempo total. Cambia una sola variable por preparación para entender que funcionó. La V60 responde rápido a pequeños cambios, así que no necesitas mover el molino demasiado.",
         "Si el café sabe amargo, seco o raspa la lengua, probablemente está sobreextraído o el drenado fue irregular. Muele más grueso, baja la temperatura si el tueste es oscuro o cuida que el vertido no haga canales en la cama. Una cama plana al final no garantiza una taza perfecta, pero suele indicar que el agua pasó de forma más uniforme.",
       ],
     },
@@ -59,7 +59,7 @@ export const v60Article: SeoArticle = {
       title: "Cómo usar Ritual Café con esta receta",
       body: [
         "Ritual Café está pensado para quitar carga mental durante la preparación. En lugar de mirar una receta, una báscula y un timer por separado, puedes seguir fases claras con avisos de tiempo. Eso ayuda especialmente en V60, donde 10 o 15 segundos de diferencia entre vertidos cambian la velocidad de drenado.",
-        "Guarda esta receta como base: 20 gramos de café, 320 gramos de agua, bloom a 50 gramos, segundo vertido a 160, tercero a 240 y final a 320. Despues ajusta solo molienda y tiempo objetivo segun el café que tengas. La repetición es lo que convierte una receta escrita en un ritual confiable.",
+        "Guarda esta receta como base: 20 gramos de café, 320 gramos de agua, bloom a 50 gramos, segundo vertido a 160, tercero a 240 y final a 320. Después ajusta solo molienda y tiempo objetivo según el café que tengas. La repetición es lo que convierte una receta escrita en un ritual confiable.",
       ],
     },
   ],
@@ -117,7 +117,7 @@ export const frenchPressArticle: SeoArticle = {
       title: "Método paso a paso",
       body: [
         "Agrega 30 gramos de café grueso a la prensa. Arranca el timer y vierte 450 gramos de agua de forma constante, asegurándote de mojar todo el café. Coloca la tapa encima sin bajar el émbolo. Deja infusionar 4 minutos completos sin mover la prensa.",
-        "Al minuto 4, rompe la capa superior con una cuchara y retira la espuma y partículas flotantes si quieres una taza más limpia. Espera de 4 a 6 minutos adicionales para que los finos bajen al fondo. Este reposo extra mejora mucho la claridad sin volver debil el café, porque la extracción principal ya ocurrió.",
+        "Al minuto 4, rompe la capa superior con una cuchara y retira la espuma y partículas flotantes si quieres una taza más limpia. Espera de 4 a 6 minutos adicionales para que los finos bajen al fondo. Este reposo extra mejora mucho la claridad sin volver débil el café, porque la extracción principal ya ocurrió.",
         "Baja el émbolo solo hasta tocar la superficie del café, sin empujar hasta el fondo. Servir con fuerza levanta sedimento. Vierte lentamente todo el café a otra jarra o a las tazas. No lo dejes en la prensa, porque seguirá extrayéndose y puede volverse amargo.",
       ],
     },
@@ -125,7 +125,7 @@ export const frenchPressArticle: SeoArticle = {
       title: "Cómo ajustar el sabor",
       body: [
         "Si la taza queda delgada o vegetal, muele un poco más fino o sube la temperatura. También puedes aumentar la dosis, por ejemplo pasar de 1:15 a 1:14. Si queda amarga, seca o con sedimento excesivo, muele más grueso, baja la temperatura o sirve con más cuidado despues del reposo.",
-        "La prensa francesa perdona más que la V60 porque no depende de la técnica de vertido, pero aun asi necesita consistencia. Repite la misma proporción, el mismo tiempo y el mismo reposo antes de cambiar variables. Asi puedes distinguir si el problema viene del café, de la molienda o de la preparación.",
+        "La prensa francesa perdona más que la V60 porque no depende de la técnica de vertido, pero aun así necesita consistencia. Repite la misma proporción, el mismo tiempo y el mismo reposo antes de cambiar variables. Asi puedes distinguir si el problema viene del café, de la molienda o de la preparación.",
       ],
     },
     {
@@ -176,7 +176,7 @@ export const ratiosGuideArticle: SeoArticle = {
       title: "Ratios útiles para empezar",
       body: [
         "Para filtrados como V60, Kalita o Chemex, un rango comun es 1:15 a 1:17. Eso significa 1 gramo de café por 15 a 17 gramos de agua. Una receta 1:16 con 20 gramos de café usa 320 gramos de agua. Es suficientemente clara para probar notas del café, pero no tan ligera que pierda presencia.",
-        "Para inmersión, como prensa francesa, 1:14 a 1:16 funciona bien. La prensa tiene más cuerpo porque no usa papel, asi que 1:15 suele dar una taza redonda. Para espresso, los ratios se miden distinto porque hablamos de bebida final, no de agua agregada; por eso no conviene comparar directamente una receta de espresso con una de filtrado.",
+        "Para inmersión, como prensa francesa, 1:14 a 1:16 funciona bien. La prensa tiene más cuerpo porque no usa papel, así que 1:15 suele dar una taza redonda. Para espresso, los ratios se miden distinto porque hablamos de bebida final, no de agua agregada; por eso no conviene comparar directamente una receta de espresso con una de filtrado.",
       ],
     },
     {
@@ -225,7 +225,7 @@ export const aeropressArticle: SeoArticle = {
   description:
     "Prepara café en AeroPress con 15 g de café, 230 g de agua y 2 minutos de infusión. Una receta fácil para una taza limpia y dulce.",
   intro:
-    "Esta receta AeroPress para principiantes da una taza limpia, dulce y con buen cuerpo sin necesitar una técnica complicada. Es una base confiable para una taza diaria: pesa, vierte, espera dos minutos y presiona con calma.",
+    "Esta receta AeroPress para principiantes da una taza limpia, dulce y con buen cuerpo sin necesitar una técnica complicada. Es una base confiable para una taza diaria: pesa, vierte, espera hasta el minuto y medio y presiona con calma.",
   datePublished: "2026-08-14",
   dateModified: "2026-08-14",
   authorId: "joseSalcido",
@@ -234,11 +234,11 @@ export const aeropressArticle: SeoArticle = {
     "cómo preparar café en AeroPress",
     "café AeroPress fácil",
     "receta AeroPress para principiantes",
-    "Ritual Cafe",
+    "Ritual Café",
   ],
   details: [
     { label: "Método", value: "AeroPress" },
-    { label: "Ratio", value: "1:15" },
+    { label: "Ratio", value: "≈ 1:15.3" },
     { label: "Tiempo", value: "2:00" },
     { label: "Molienda", value: "Media fina" },
   ],
@@ -247,7 +247,7 @@ export const aeropressArticle: SeoArticle = {
       title: "Por qué esta receta AeroPress funciona para empezar",
       body: [
         "La AeroPress es un método amable para aprender porque combina inmersión y una presión suave. El café tiene tiempo de extraerse antes de pasar por el filtro, y el papel retiene la mayor parte de los sedimentos. El resultado puede sentirse redondo como una inmersión, pero más limpio que una prensa francesa.",
-        "Esta receta evita movimientos difíciles y proporciones extremas. Usa 15 gramos de café y 230 gramos de agua, una relación 1:15 que mantiene suficiente dulzor y cuerpo para una taza cotidiana. Cuando ya conozcas cómo sabe con tu café y tu molino, tendrás una referencia simple desde la cual ajustar.",
+        "Esta receta evita movimientos difíciles y proporciones extremas. Usa 15 gramos de café y 230 gramos de agua, una relación aproximada de 1:15.3 que mantiene suficiente dulzor y cuerpo para una taza cotidiana. Cuando ya conozcas cómo sabe con tu café y tu molino, tendrás una referencia simple desde la cual ajustar.",
       ],
     },
     {
@@ -305,7 +305,7 @@ export const aeropressRecipeArticle: SeoArticle = {
   description:
     "Make clean, sweet AeroPress coffee with 15 g coffee, 230 g water, a medium-fine grind, and a two-minute brew time. An easy beginner recipe.",
   intro:
-    "This beginner AeroPress recipe makes a clean, sweet cup with satisfying body and no complicated technique. It is a dependable daily starting point: weigh, pour, wait two minutes, and press gently.",
+    "This beginner AeroPress recipe makes a clean, sweet cup with satisfying body and no complicated technique. It is a dependable daily starting point: weigh, pour, wait until 1:30, and press gently.",
   datePublished: "2026-08-14",
   dateModified: "2026-08-14",
   authorId: "joseSalcido",
@@ -315,11 +315,11 @@ export const aeropressRecipeArticle: SeoArticle = {
     "easy AeroPress recipe",
     "how to make AeroPress coffee",
     "AeroPress recipe for beginners",
-    "Ritual Cafe",
+    "Ritual Café",
   ],
   details: [
     { label: "Method", value: "AeroPress" },
-    { label: "Ratio", value: "1:15" },
+    { label: "Ratio", value: "≈ 1:15.3" },
     { label: "Brew time", value: "2:00" },
     { label: "Grind", value: "Medium-fine" },
   ],
@@ -328,7 +328,7 @@ export const aeropressRecipeArticle: SeoArticle = {
       title: "Why this AeroPress recipe is a good place to start",
       body: [
         "The AeroPress is a forgiving way to learn because it combines immersion with gentle pressure. The coffee has time to extract before it passes through the filter, while the paper keeps most sediment out of the cup. You get some of the roundness of immersion brewing with a cleaner finish than a French press.",
-        "This recipe skips difficult movements and extreme ratios. Fifteen grams of coffee and 230 grams of water makes a 1:15 brew: enough sweetness and body for an everyday cup. Once you know how that tastes with your coffee and grinder, you have a simple reference point for making one thoughtful adjustment at a time.",
+        "This recipe skips difficult movements and extreme ratios. Fifteen grams of coffee and 230 grams of water make a roughly 1:15.3 brew: enough sweetness and body for an everyday cup. Once you know how that tastes with your coffee and grinder, you have a simple reference point for making one thoughtful adjustment at a time.",
       ],
     },
     {
@@ -361,17 +361,17 @@ export const aeropressRecipeArticle: SeoArticle = {
       ],
     },
     {
-      title: "Follow the recipe with Ritual Cafe",
+      title: "Follow the recipe with Ritual Café",
       body: [
-        "Ritual Cafe turns this AeroPress recipe into a clear sequence: pour, stir, wait, and press. Instead of remembering when to make the second stir or watching a separate timer, you get the next cue when you need it.",
+        "Ritual Café turns this AeroPress recipe into a clear sequence: pour, stir, wait, and press. Instead of remembering when to make the second stir or watching a separate timer, you get the next cue when you need it.",
         "Save this as your starting recipe: 15 grams of coffee, 230 grams of water, a medium-fine grind, and two minutes total. Then change one variable intentionally after each cup and save a note about what worked. Repeating a cup you love is easier when the recipe and timer live together.",
       ],
     },
   ],
   ctaTitle: "Brew AeroPress without watching the clock",
   ctaBody:
-    "Ritual Cafe guides each phase of your AeroPress recipe, so you can focus on brewing, tasting, and repeating a cup you enjoy.",
-  ctaLabel: "Download Ritual Cafe",
+    "Ritual Café guides each phase of your AeroPress recipe, so you can focus on brewing, tasting, and repeating a cup you enjoy.",
+  ctaLabel: "Download Ritual Café",
   relatedCalculator: {
     body: "Making a larger or smaller cup? Calculate your AeroPress dose without changing the ratio.",
     href: "/coffee-to-water-ratio-calculator",

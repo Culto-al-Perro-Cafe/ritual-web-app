@@ -1,12 +1,6 @@
 import v60Image from "../assets/v60.png";
 
 const recoveryLinks = [
-  { href: "/", label: "Inicio", description: "Volver a la app" },
-  {
-    href: "/recetas/v60",
-    label: "Receta V60",
-    description: "Cafe filtrado paso a paso",
-  },
   {
     href: "/recetas/prensa-francesa",
     label: "Prensa francesa",
@@ -29,12 +23,12 @@ export default function NotFoundPage({ en = false }) {
 
         <div className="space-y-5">
           <h1 className="font-h1 text-[48px] md:text-[72px] leading-none uppercase text-ink">
-            {en ? "Recipe not found" : "Esta receta no existe"}
+            {en ? "Page not found" : "Página no encontrada"}
           </h1>
           <p className="font-body-lg text-body-lg text-ink max-w-2xl">
             {en
               ? "This page may have moved. Try one of these brewing guides instead."
-              : "La pagina que buscas se movio, cambio de nombre o nunca llego al filtro. Sigue preparando cafe con una guia disponible."}
+              : "La página que buscas se movió o cambió de nombre. Elige una guía para seguir preparando café."}
           </p>
         </div>
 
@@ -59,12 +53,6 @@ export default function NotFoundPage({ en = false }) {
         >
           {(en
             ? [
-                { href: "/en", label: "Home", description: "Explore the app" },
-                {
-                  href: "/recipes/v60",
-                  label: "V60",
-                  description: "Filter coffee step by step",
-                },
                 {
                   href: "/recipes/french-press",
                   label: "French press",

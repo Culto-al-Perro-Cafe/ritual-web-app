@@ -59,6 +59,7 @@ export default function ContactPage({ en = false }) {
   const [message, setMessage] = useState("");
   const [files, setFiles] = useState<File[]>([]);
   const [isSending, setIsSending] = useState(false);
+  const [retry, setRetry] = useState(false);
   const [status, setStatus] = useState<ContactStatus>("idle");
   const [statusMessage, setStatusMessage] = useState("");
 
@@ -124,7 +125,9 @@ export default function ContactPage({ en = false }) {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (isSubmitDisabled) return;
     setIsSending(true);
+    setRetry(false);
     setStatus("idle");
     setStatusMessage("");
 
@@ -206,14 +209,13 @@ export default function ContactPage({ en = false }) {
       );
       resetForm();
       form.reset();
-    } catch (error) {
+    } catch {
+      setRetry(true);
       setStatus("error");
       setStatusMessage(
         en
-          ? "Could not send your message. Check your connection and try again."
-          : error instanceof Error
-            ? error.message
-            : "Error de conexión. Intenta de nuevo en unos minutos.",
+          ? "Could not send your message. Check your connection and try again. Your draft is still here."
+          : "No pudimos enviar tu mensaje. Revisa tu conexión y vuelve a intentarlo. Tu mensaje sigue aquí.",
       );
     } finally {
       setIsSending(false);
@@ -238,128 +240,134 @@ export default function ContactPage({ en = false }) {
           )}
         </p>
 
-        <form className="mt-8 space-y-5" onSubmit={handleSubmit}>
-          <div>
-            <label
-              className="mb-2 block font-label-bold text-label-bold uppercase"
-              htmlFor="name"
-            >
-              {en ? "Name" : "Nombre"}
-            </label>
-            <input
-              id="name"
-              type="text"
-              required
-              maxLength={120}
-              className="w-full border-2 border-ink bg-brand-white px-4 py-3 font-body-md"
-              value={name}
-              onChange={(event) => setName(event.target.value)}
-            />
-          </div>
+        <form className="mt-8" onSubmit={handleSubmit} aria-busy={isSending}>
+          <fieldset className="space-y-5 min-w-0" disabled={isSending}>
+            <div>
+              <label
+                className="mb-2 block font-label-bold text-label-bold uppercase"
+                htmlFor="name"
+              >
+                {en ? "Name" : "Nombre"}
+              </label>
+              <input
+                id="name"
+                type="text"
+                required
+                maxLength={120}
+                className="w-full border-2 border-ink bg-brand-white px-4 py-3 font-body-md"
+                value={name}
+                onChange={(event) => setName(event.target.value)}
+              />
+            </div>
 
-          <div>
-            <label
-              className="mb-2 block font-label-bold text-label-bold uppercase"
-              htmlFor="email"
-            >
-              {en ? "Email" : "Correo"}
-            </label>
-            <input
-              id="email"
-              type="email"
-              required
-              maxLength={240}
-              className="w-full border-2 border-ink bg-brand-white px-4 py-3 font-body-md"
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-            />
-          </div>
+            <div>
+              <label
+                className="mb-2 block font-label-bold text-label-bold uppercase"
+                htmlFor="email"
+              >
+                {en ? "Email" : "Correo"}
+              </label>
+              <input
+                id="email"
+                type="email"
+                required
+                maxLength={240}
+                className="w-full border-2 border-ink bg-brand-white px-4 py-3 font-body-md"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+              />
+            </div>
 
-          <div>
-            <label
-              className="mb-2 block font-label-bold text-label-bold uppercase"
-              htmlFor="topic"
-            >
-              {en ? "Message type" : "Tipo de mensaje"}
-            </label>
-            <select
-              id="topic"
-              className="w-full border-2 border-ink bg-brand-white px-4 py-3 font-body-md"
-              value={topic}
-              onChange={(event) => setTopic(event.target.value)}
-            >
-              {ALLOWED_TOPICS.map((item) => (
-                <option key={item} value={item}>
-                  {en
-                    ? [
-                        "Feedback",
-                        "Question",
-                        "Bug report",
-                        "Help request",
-                        "Other",
-                      ][ALLOWED_TOPICS.indexOf(item)]
-                    : item}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div>
-            <label
-              className="mb-2 block font-label-bold text-label-bold uppercase"
-              htmlFor="message"
-            >
-              {en ? "Message" : "Mensaje"}
-            </label>
-            <textarea
-              id="message"
-              required
-              rows={6}
-              maxLength={5000}
-              className="w-full border-2 border-ink bg-brand-white px-4 py-3 font-body-md"
-              value={message}
-              onChange={(event) => setMessage(event.target.value)}
-            />
-          </div>
-
-          <div>
-            <label
-              className="mb-2 block font-label-bold text-label-bold uppercase"
-              htmlFor="attachments"
-            >
-              {en ? "Attach images (optional)" : "Adjuntar imágenes (opcional)"}
-            </label>
-            <input
-              id="attachments"
-              aria-describedby="attachment-hint"
-              type="file"
-              accept="image/jpeg,image/png"
-              multiple
-              className="w-full border-2 border-ink bg-brand-white px-4 py-3 font-body-md"
-              onChange={handleFileChange}
-            />
-            <p id="attachment-hint" className="font-body-md text-body-md mt-2">
-              {en
-                ? "Up to " + MAX_FILES + " JPG or PNG images, 500 KB each."
-                : "Máximo " +
-                  MAX_FILES +
-                  " archivos JPG o PNG de 500 KB cada uno."}
-            </p>
-            {!!files.length && (
-              <ul className="mt-2 text-body-md">
-                {files.map((file, index) => (
-                  <li key={index}>
-                    {file.name} — {Math.round(file.size / 1024)} KB
-                  </li>
+            <div>
+              <label
+                className="mb-2 block font-label-bold text-label-bold uppercase"
+                htmlFor="topic"
+              >
+                {en ? "Message type" : "Tipo de mensaje"}
+              </label>
+              <select
+                id="topic"
+                className="w-full border-2 border-ink bg-brand-white px-4 py-3 font-body-md"
+                value={topic}
+                onChange={(event) => setTopic(event.target.value)}
+              >
+                {ALLOWED_TOPICS.map((item) => (
+                  <option key={item} value={item}>
+                    {en
+                      ? [
+                          "Feedback",
+                          "Question",
+                          "Bug report",
+                          "Help request",
+                          "Other",
+                        ][ALLOWED_TOPICS.indexOf(item)]
+                      : item}
+                  </option>
                 ))}
-              </ul>
-            )}
-          </div>
+              </select>
+            </div>
 
+            <div>
+              <label
+                className="mb-2 block font-label-bold text-label-bold uppercase"
+                htmlFor="message"
+              >
+                {en ? "Message" : "Mensaje"}
+              </label>
+              <textarea
+                id="message"
+                required
+                rows={6}
+                maxLength={5000}
+                className="w-full border-2 border-ink bg-brand-white px-4 py-3 font-body-md"
+                value={message}
+                onChange={(event) => setMessage(event.target.value)}
+              />
+            </div>
+
+            <div>
+              <label
+                className="mb-2 block font-label-bold text-label-bold uppercase"
+                htmlFor="attachments"
+              >
+                {en
+                  ? "Attach images (optional)"
+                  : "Adjuntar imágenes (opcional)"}
+              </label>
+              <input
+                id="attachments"
+                aria-describedby="attachment-hint"
+                type="file"
+                accept="image/jpeg,image/png"
+                multiple
+                className="w-full border-2 border-ink bg-brand-white px-4 py-3 font-body-md"
+                onChange={handleFileChange}
+              />
+              <p
+                id="attachment-hint"
+                className="font-body-md text-body-md mt-2"
+              >
+                {en
+                  ? "Up to " + MAX_FILES + " JPG or PNG images, 500 KB each."
+                  : "Máximo " +
+                    MAX_FILES +
+                    " archivos JPG o PNG de 500 KB cada uno."}
+              </p>
+              {!!files.length && (
+                <ul className="mt-2 text-body-md">
+                  {files.map((file, index) => (
+                    <li key={index}>
+                      {file.name} — {Math.round(file.size / 1024)} KB
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </fieldset>
           <button
             type="submit"
             disabled={isSubmitDisabled}
-            className={`border-2 border-ink px-6 py-3 font-label-bold text-label-bold uppercase shadow-hard transition-all ${
+            className={`mt-5 border-2 border-ink px-6 py-3 font-label-bold text-label-bold uppercase shadow-hard transition-all ${
               isSubmitDisabled
                 ? "bg-brand-sand text-black cursor-not-allowed opacity-60"
                 : "bg-brand-roast text-white hover:shadow-hard-hover active:shadow-none active:translate-x-[2px] active:translate-y-[2px]"
@@ -368,10 +376,14 @@ export default function ContactPage({ en = false }) {
             {en
               ? isSending
                 ? "Sending…"
-                : "Send message"
+                : retry
+                  ? "Retry sending"
+                  : "Send message"
               : isSending
                 ? "Enviando..."
-                : "Enviar mensaje"}
+                : retry
+                  ? "Reintentar envío"
+                  : "Enviar mensaje"}
           </button>
         </form>
 

@@ -15,7 +15,7 @@ export default function AuthorProfilePage({ en = false }) {
         <p className="font-body-lg text-body-lg text-ink max-w-3xl">
           {en
             ? "CEO of Culto al Perro Café and author of the Ritual Café brewing guides."
-            : "CEO de Culto al Perro Cafe y autor de guias de preparacion para Ritual Cafe."}
+            : "CEO de Culto al Perro Café y autor de guías de preparación para Ritual Café."}
         </p>
       </header>
 
@@ -25,7 +25,7 @@ export default function AuthorProfilePage({ en = false }) {
             {en ? "Role" : "Cargo"}
           </p>
           <p className="font-h3 text-h3 text-ink mt-2">
-            CEO, Culto al Perro Cafe
+            CEO, Culto al Perro Café
           </p>
         </div>
 
@@ -36,9 +36,9 @@ export default function AuthorProfilePage({ en = false }) {
               "Jose Salcido leads Culto al Perro Café and writes about recipes, ratios, grind size and repeatable brewing routines."
             ) : (
               <>
-                Jose Salcido dirige Culto al Perro Cafe y escribe sobre recetas,
-                proporciones, molienda y rutinas de preparacion para ayudar a
-                que el cafe diario sea mas claro, repetible y facil de
+                Jose Salcido dirige Culto al Perro Café y escribe sobre recetas,
+                proporciones, molienda y rutinas de preparación para ayudar a
+                que el café diario sea mas claro, repetible y fácil de
                 disfrutar.
               </>
             )}
@@ -47,7 +47,7 @@ export default function AuthorProfilePage({ en = false }) {
             className="inline-block bg-brand-roast text-white border-2 border-ink px-5 py-3 font-label-bold text-label-bold shadow-hard active:shadow-none active:translate-x-[2px] active:translate-y-[2px] transition-all uppercase"
             href={author.worksFor?.url}
           >
-            {en ? "Visit Culto al Perro Café" : "Visitar Culto al Perro Cafe"}
+            {en ? "Visit Culto al Perro Café" : "Visitar Culto al Perro Café"}
           </a>
         </div>
       </section>

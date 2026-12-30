@@ -1,20 +1,25 @@
 .timer {
   position: relative;
-  aspect-ratio: 1487/1058;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 34.5rem));
+  justify-content: center;
+  align-items: center;
+  padding: 0 5% clamp(2rem, 3vw, 3rem);
+  overflow: clip;
   background: #991909 url("../../assets/plates/enamel.png") repeat;
   background-size: 55% auto;
   color: #ffebc1;
-  border-radius: 4vw;
+  border-radius: 0 0 min(4vw, 3rem) min(4vw, 3rem);
   box-shadow:
     inset 0 0.6vw 0.6vw -0.35vw #ffe0af99,
     inset 0 -1vw 1vw #43050099;
 }
 .dial {
-  position: absolute;
-  left: 38.74%;
-  top: 9.45%;
-  width: 55.35%;
-  filter: drop-shadow(2vw 2.4vw 1.1vw #370400ba);
+  position: relative;
+  container-type: inline-size;
+  width: 92%;
+  justify-self: end;
+  filter: drop-shadow(1.3rem 1.6rem 1rem #370400ba);
 }
 .dial img {
   width: 100%;
@@ -52,61 +57,59 @@
 .mast {
   position: relative;
   z-index: 3;
-  gap: 3vw;
-  padding: 1.6vw 3vw 1vw 4.45vw;
-  font-size: 1.83vw;
+  grid-column: 1 / -1;
+  gap: clamp(1.5rem, 3vw, 3rem);
+  padding: 1.35rem 0;
+  font-size: 1.0625rem;
   font-weight: 800;
   line-height: 1;
 }
 .mast nav {
-  gap: 4.3vw;
+  gap: clamp(1.5rem, 3vw, 3rem);
 }
 .mast details {
   display: none;
 }
-.mast a:hover,
-.mast [aria-current] {
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
+.mast nav a:is(:hover, :focus-visible, [aria-current]) {
+  text-decoration-line: underline;
 }
 .wordmark {
   margin-right: auto;
-  font: 700 4.45vw/1.06 Fredoka;
+  font: 700 clamp(2rem, 3.2vw, 2.6rem)/1.06 Fredoka;
   letter-spacing: -0.026em;
 }
 .wordmark span {
-  border-bottom: 0.16em solid;
+  border-bottom: 0.105em solid;
   border-radius: 0 0 0.12em 0.7em;
 }
 .download {
   background: #ffebc1;
   color: #891508;
   border-radius: 2em;
-  font: 900 1.62vw/1 Nunito;
+  font: 850 1rem/1 Nunito;
   letter-spacing: -0.035em;
   padding: 0.51em 1.16em;
-  margin-top: 0.32vw;
 }
 .promise {
-  position: absolute;
-  inset: 17.6% auto auto 4.3%;
-  width: 36.3%;
+  padding-block: 1rem;
 }
 .promise h1 {
-  font: 650 9.15vw/0.907 Fredoka;
+  font: 650 clamp(4rem, 7.35vw, 5.75rem)/0.94 Fredoka;
   letter-spacing: -0.022em;
   margin-left: -0.045em;
 }
 .promise p {
-  font-weight: 800;
-  line-height: 1.12;
-  font-size: 2.17vw;
-  letter-spacing: -0.03em;
-  margin: 2.1vw 0 3.74vw;
+  font-weight: 700;
+  line-height: 1.35;
+  font-size: clamp(1.1rem, 1.6vw, 1.375rem);
+  letter-spacing: -0.015em;
+  max-width: min(95%, 26rem);
+  margin: 1.25rem 0 1.75rem;
 }
 .stores {
   gap: 3%;
   scroll-margin: 20vh;
+  max-width: 22rem;
   width: 100%;
 }
 .stores a {
@@ -123,15 +126,14 @@
   height: 100%;
 }
 .demo {
-  font-size: 2.02vw;
+  font-size: 1.0625rem;
   font-weight: 700;
   gap: 0.55em;
-  text-decoration: underline;
-  text-underline-offset: 0.16em;
-  margin-top: 2.82vw;
+  margin-top: 1rem;
+  min-height: 44px;
 }
 .demo svg {
-  font-size: 1.85em;
+  font-size: 1.55em;
   stroke-width: 1.4;
 }
 .dial b,
@@ -143,12 +145,12 @@
 }
 .dial b {
   top: 80.6%;
-  font: 700 4.2vw/1 "Special Gothic";
+  font: 700 7.6cqw/1 "Special Gothic";
   letter-spacing: 0.025em;
 }
 .dial span {
   top: 89%;
-  font: 700 2vw/1 Fredoka;
+  font: 700 3.8cqw/1 Fredoka;
   color: #1b0e08;
 }
 .timer dialog {
@@ -176,15 +178,11 @@
   height: 117%;
   top: -8.5%;
 }
-.promise .stores {
-  margin-left: -0.13vw;
-  transform: translateY(-0.13vw);
-}
 .demo svg polygon {
   fill: currentColor;
 }
-.promise .stores a:first-child {
-  transform: translate(0.18vw, -0.04vw);
+.demo:is(:hover, :focus-visible) span {
+  text-decoration-line: underline;
 }
 .stores a:hover,
 .demo:hover,
@@ -282,22 +280,23 @@
 }
 @media (max-width: 760px) {
   .timer {
-    aspect-ratio: auto;
+    display: block;
+    padding-inline: 0;
     border-radius: 0 0 8vw 8vw;
-    padding-bottom: 7vw;
+    padding-bottom: 1.75rem;
     background-size: 120vw auto;
   }
   .promise {
     position: static;
     width: auto;
-    padding: 6vw 5% 0;
+    padding: 1.25rem 5% 0;
     text-align: center;
   }
   .promise h1 {
     max-width: 10em;
     margin: auto;
-    font-size: clamp(3rem, 13.1vw, 5.8rem);
-    line-height: 0.9;
+    font-size: clamp(2.55rem, 11.7vw, 3.75rem);
+    line-height: 0.98;
     letter-spacing: -0.025em;
   }
   .promise h1 br {
@@ -307,33 +306,26 @@
     display: block;
   }
   .promise p {
-    font-size: clamp(1.06rem, 4.6vw, 1.5rem);
+    font-size: clamp(1rem, 4vw, 1.125rem);
     max-width: 27em;
     margin: 1.2rem auto;
     line-height: 1.25;
     letter-spacing: -0.015em;
   }
   .promise .stores {
-    max-width: 24rem;
+    max-width: 20rem;
     margin: auto;
-    transform: none;
   }
   .demo {
-    margin: 1rem auto 0;
+    margin: 0.55rem auto 0;
     font-size: 1rem;
     min-height: 2.75rem;
   }
   .dial {
     position: relative;
     inset: auto;
-    width: min(76vw, 24rem);
+    width: min(65vw, 18rem);
     margin: 4vw auto 0;
-  }
-  .dial b {
-    font-size: min(5.8vw, 1.85rem);
-  }
-  .dial span {
-    font-size: min(3.15vw, 1rem);
   }
   .ritual {
     grid-template-columns: 1fr;
@@ -342,14 +334,6 @@
   .ritual img {
     max-width: 17rem;
     margin: auto;
-  }
-  .shortcuts {
-    gap: 0.75rem 1.25rem;
-    font-size: 0.94rem;
-  }
-  footer,
-  footer nav {
-    justify-content: flex-start;
   }
   .inner article dl {
     grid-template-columns: 1fr 1fr;
@@ -384,44 +368,4 @@
 }
 .mobile-break {
   display: none;
-}
-@media (min-width: 761px) {
-  .promise:lang(en) p {
-    max-width: 34vw;
-    font-size: 2.04vw;
-  }
-}
-/* Keep the phase label and demo visible on shorter laptop screens. */
-@media (min-width: 901px) and (min-aspect-ratio: 3/2) {
-  .timer {
-    height: clamp(55vw, 100svh, 66.67vw);
-    aspect-ratio: auto;
-    overflow: clip;
-  }
-  .dial {
-    container-type: inline-size;
-    width: clamp(42vw, 76svh, 51vw);
-    left: 68%;
-    transform: translateX(-50%);
-    top: 11%;
-  }
-  .dial b { font-size: 7.6cqw; }
-  .dial span { font-size: 3.7cqw; }
-  .promise {
-    top: 16%;
-    width: 38%;
-  }
-  .promise h1 {
-    font-size: clamp(7.8vw, 14svh, 9.15vw);
-  }
-  .promise p,
-  .promise:lang(en) p {
-    max-width: 36vw;
-    margin: 1.6vw 0 2.1vw;
-    font-size: 1.92vw;
-    line-height: 1.2;
-  }
-  .demo {
-    margin-top: 1.65vw;
-  }
 }

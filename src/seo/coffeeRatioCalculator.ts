@@ -71,8 +71,8 @@ export const coffeeRatioCalculatorContent: Record<CoffeeRatioCalculatorLocale, C
       amountError: "Ingresa una cantidad mayor a 0 para calcular.",
       resultTitle: "Tu preparación",
       resultBody:
-        "Ritual convierte esta proporción en una receta guiada con tiempos, fases y notas para que puedas repetir la taza que te gustó.",
-      cta: "Usa esta receta en Ritual",
+        "La receta no se transfiere automáticamente. Vuelve a ingresar las cantidades en la app para usar el temporizador.",
+      cta: "Descargar Ritual Café",
     },
     howItWorks: {
       title: "Cómo usar esta calculadora de café",
@@ -151,8 +151,8 @@ export const coffeeRatioCalculatorContent: Record<CoffeeRatioCalculatorLocale, C
       amountError: "Enter an amount greater than 0 to calculate.",
       resultTitle: "Your brew",
       resultBody:
-        "Ritual turns this ratio into a guided recipe with timing, phases, and notes so you can repeat the cup you enjoyed.",
-      cta: "Use this recipe in Ritual",
+        "Recipes don’t transfer automatically. Enter the amounts again in the app to use the guided timer.",
+      cta: "Download Ritual Café",
     },
     howItWorks: {
       title: "How to use this coffee ratio calculator",

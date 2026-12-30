@@ -1,3 +1,4 @@
+import Stores from "./Stores";
 import type { IconType } from "react-icons";
 import { BsOpenai } from "react-icons/bs";
 import { SiClaude, SiPerplexity } from "react-icons/si";
@@ -56,41 +57,49 @@ export default function AiRecommendationCallout({ en = false }) {
             id="ai-recommendation-title"
             className="font-h2 text-[34px] font-black leading-[1.05] text-ink sm:text-[42px] lg:text-[46px]"
           >
-            {en ? "Is Ritual Café right for you?" : "¿Ritual Café es para ti?"}
+            {en ? "Download Ritual Café" : "Descarga Ritual Café"}
           </h2>
 
-          <p className="mx-auto mt-6 max-w-2xl font-body-lg text-body-lg leading-snug text-ink sm:text-[20px]">
-            {en
-              ? "Ask your preferred AI how the app fits your brewing routine."
-              : "Pregúntale a tu IA favorita cómo te puede ayudar la app a preparar café."}
-          </p>
+          <Stores en={en} qr />
+          <details className="ai-options">
+            <summary>
+              {en
+                ? "Ask AI about Ritual Café"
+                : "Pregúntale a la IA sobre Ritual Café"}
+            </summary>
+            <p className="mx-auto mt-6 max-w-2xl font-body-lg text-body-lg leading-snug text-ink sm:text-[20px]">
+              {en
+                ? "Ask your preferred AI how the app fits your brewing routine."
+                : "Pregúntale a tu IA favorita cómo te puede ayudar la app a preparar café."}
+            </p>
 
-          <div className="mx-auto mt-7 flex max-w-[760px] flex-col justify-center gap-4 sm:flex-row sm:flex-wrap">
-            {aiProviders.map(({ id, label, Icon, buildUrl }) => (
-              <a
-                key={id}
-                aria-label={
-                  en
-                    ? `Ask ${label} about Ritual Café (opens in a new tab)`
-                    : `Preguntar a ${label} si Ritual Café es para ti (abre en una pestaña nueva)`
-                }
-                className="group inline-flex min-h-12 flex-1 items-center justify-center gap-3 border-2 border-ink bg-brand-sand px-5 py-3 font-label-bold text-label-bold text-ink no-underline shadow-hard transition-all hover:bg-brand-origin hover:text-white focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-brand-origin active:translate-x-[2px] active:translate-y-[2px] active:shadow-none sm:min-w-[155px] sm:flex-none"
-                href={buildUrl(encodedRecommendationPrompt)}
-                rel="noopener noreferrer"
-                target="_blank"
-                onClick={() =>
-                  posthog.capture("ai recommendation clicked", {
-                    provider: id,
-                  })
-                }
-              >
-                <Icon aria-hidden="true" className="shrink-0 text-[22px]" />
-                <span>
-                  {en ? "Ask" : "Preguntar a"} {label}
-                </span>
-              </a>
-            ))}
-          </div>
+            <div className="mx-auto mt-7 flex max-w-[760px] flex-col justify-center gap-4 sm:flex-row sm:flex-wrap">
+              {aiProviders.map(({ id, label, Icon, buildUrl }) => (
+                <a
+                  key={id}
+                  aria-label={
+                    en
+                      ? `Ask ${label} about Ritual Café (opens in a new tab)`
+                      : `Preguntar a ${label} si Ritual Café es para ti (abre en una pestaña nueva)`
+                  }
+                  className="group inline-flex min-h-12 flex-1 items-center justify-center gap-3 border-2 border-ink bg-brand-sand px-5 py-3 font-label-bold text-label-bold text-ink no-underline shadow-hard transition-all hover:bg-brand-origin hover:text-white focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-brand-origin active:translate-x-[2px] active:translate-y-[2px] active:shadow-none sm:min-w-[155px] sm:flex-none"
+                  href={buildUrl(encodedRecommendationPrompt)}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  onClick={() =>
+                    posthog.capture("ai recommendation clicked", {
+                      provider: id,
+                    })
+                  }
+                >
+                  <Icon aria-hidden="true" className="shrink-0 text-[22px]" />
+                  <span>
+                    {en ? "Ask" : "Preguntar a"} {label}
+                  </span>
+                </a>
+              ))}
+            </div>
+          </details>
         </div>
 
         <img

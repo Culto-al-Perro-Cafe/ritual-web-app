@@ -87,8 +87,15 @@ export default function PrivacyPolicy({ en = false }) {
         </h2>
         <p className="font-body-md text-body-md text-ink">
           {en
-            ? "For questions about this privacy policy, contact us through the official Ritual Café channels."
-            : "Si tienes preguntas sobre esta política de privacidad, puedes contactarnos a través de los canales oficiales de Ritual Café."}
+            ? "Questions about this privacy policy? "
+            : "¿Tienes dudas sobre esta política de privacidad? "}
+          <a
+            className="underline font-bold"
+            href={en ? "/en/contact" : "/contact"}
+          >
+            {en ? "Contact Ritual Café" : "Contacta a Ritual Café"}
+          </a>
+          .
         </p>
       </div>
     </section>

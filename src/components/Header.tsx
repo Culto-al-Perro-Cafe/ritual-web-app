@@ -17,7 +17,11 @@ export default function Header({
   useEffect(() => {
     const closeOutside = (event: Event) => {
       const panel = menu.current;
-      if (panel?.open && event.target instanceof Node && !panel.contains(event.target)) {
+      if (
+        panel?.open &&
+        event.target instanceof Node &&
+        !panel.contains(event.target)
+      ) {
         panel.open = false;
       }
     };
@@ -62,11 +66,15 @@ export default function Header({
       </a>
       <nav>
         {items}
-        {alternate && language}
+        {language}
       </nav>
       <a
         className="download"
-        href={home + "#download"}
+        href={
+          ["/coffee-brewing-app", "/es/app-para-preparar-cafe"].includes(path)
+            ? "#download"
+            : home + "#download"
+        }
         onClick={() =>
           posthog.capture("header download clicked", { location: "header" })
         }
