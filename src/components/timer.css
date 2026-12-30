@@ -75,7 +75,7 @@
 }
 .wordmark {
   margin-right: auto;
-  font: 700 clamp(2rem, 3.2vw, 2.6rem)/1.06 Fredoka;
+  font: 700 clamp(2rem, 3.2vw, 2.6rem) / 1.06 Fredoka;
   letter-spacing: -0.026em;
 }
 .wordmark span {
@@ -94,7 +94,7 @@
   padding-block: 1rem;
 }
 .promise h1 {
-  font: 650 clamp(4rem, 7.35vw, 5.75rem)/0.94 Fredoka;
+  font: 650 clamp(4rem, 7.35vw, 5.75rem) / 0.94 Fredoka;
   letter-spacing: -0.022em;
   margin-left: -0.045em;
 }
@@ -150,16 +150,20 @@
 }
 .dial span {
   top: 89%;
-  font: 700 3.8cqw/1 Fredoka;
+  font: 700 max(12px, 3.8cqw) / 1 Fredoka;
   color: #1b0e08;
 }
 .timer dialog {
   width: min(90vw, 900px);
+  max-height: calc(
+    100dvh - 2rem - env(safe-area-inset-top) - env(safe-area-inset-bottom)
+  );
+  overflow-y: auto;
   background: #24120c;
   color: white;
   margin: auto;
   border-radius: 1rem;
-  overflow: hidden;
+  overflow-x: hidden;
 }
 .timer dialog::backdrop {
   background: #190800cc;
@@ -368,4 +372,60 @@
 }
 .mobile-break {
   display: none;
+}
+.brew-actions,
+.video-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  font-weight: 750;
+}
+.brew-actions {
+  margin-top: 0.75rem;
+}
+.brew-actions .demo {
+  margin: 0;
+}
+.brew-actions a,
+.video-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.video-actions {
+  padding-left: 1rem;
+}
+.timer dialog p {
+  padding: 0.65rem 1rem;
+  font-size: 1rem;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+.timer dialog iframe {
+  width: min(
+    100%,
+    max(
+      200px,
+      calc(
+        (
+            100dvh - 8rem - env(safe-area-inset-top) -
+              env(safe-area-inset-bottom)
+          ) *
+          16 / 9
+      )
+    )
+  );
+  margin: auto;
+}
+@media (max-width: 900px) {
+  .brew-actions {
+    justify-content: center;
+    gap: 0 0.85rem;
+    margin-top: 0.5rem;
+  }
+  .brew-actions .demo,
+  .brew-actions a {
+    font-size: clamp(0.875rem, 4vw, 1rem);
+  }
 }

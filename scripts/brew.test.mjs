@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { calculateBrew } from "../src/lib/brew.ts";
+import { calculateBrew, parseBrewLink, scalePour } from "../src/lib/brew.ts";
 
 test("switching methods keeps the measured water instead of reusing rounded coffee", () => {
   const input = { field: "water", value: "300" };
@@ -35,4 +35,30 @@ test("invalid amounts never leave a calculated result", () => {
     assert.equal(result.water, "");
     assert.equal(result.valid, false);
   }
+});
+
+test("all recipe links preserve exact weights, including the repeating AeroPress ratio", () => {
+  for (const [method, coffee, water] of [
+    ["v60", 20, 320],
+    ["aeropress", 15, 230],
+    ["frenchPress", 30, 450],
+  ]) {
+    const brew = parseBrewLink(
+      new URLSearchParams({ method, coffee, water }).toString(),
+    );
+    assert.equal(brew.method, method);
+    assert.equal(Number(brew.coffee), coffee);
+    assert.equal(Number(brew.water), water);
+    assert.equal(brew.ratio, water / coffee);
+  }
+});
+
+test("scaled pours keep the water input and round only intermediate scale readings", () => {
+  const brew = parseBrewLink("?method=v60&field=water&water=400&ratio=16");
+  assert.deepEqual(
+    [50, 160, 240, 320].map((g) => scalePour(g, 320, brew.water)),
+    ["62.5", "200", "300", "400"],
+  );
+  assert.equal(scalePour(320, 320, "400.25"), "400.25");
+  assert.equal(parseBrewLink("?method=v60&water=100&coffee=0"), null);
 });

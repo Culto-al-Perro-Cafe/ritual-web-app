@@ -1,7 +1,8 @@
 type Step = [time: string, totalWater: number, es: string, en: string];
-type Brew = { coffee: number; steps: Step[] };
+type Brew = { method: string; coffee: number; steps: Step[] };
 
 const v60: Brew = {
+  method: "v60",
   coffee: 20,
   steps: [
     [
@@ -37,6 +38,7 @@ const v60: Brew = {
   ],
 };
 const press: Brew = {
+  method: "frenchPress",
   coffee: 30,
   steps: [
     [
@@ -60,6 +62,7 @@ const press: Brew = {
   ],
 };
 const aeropress: Brew = {
+  method: "aeropress",
   coffee: 15,
   steps: [
     [

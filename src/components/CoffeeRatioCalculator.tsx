@@ -1,3 +1,4 @@
+import { useBrewLink, ratioText } from "../lib/useBrewLink";
 import { calculateBrew, type BrewInput } from "../lib/brew";
 import { FiCopy, FiCheck } from "react-icons/fi";
 import { useState, useEffect } from "react";
@@ -47,13 +48,34 @@ function CopyRecipe({ summary, en }: { summary: string; en: boolean }) {
 export default function CoffeeRatioCalculator({
   content,
 }: CoffeeRatioCalculatorProps) {
-  const defaultMethod = content.methods[0];
+  const link = useBrewLink();
+  const initial = content.methods.find((m) => m.id === link?.method);
+  return (
+    <Calculator
+      key={initial?.id ?? "default"}
+      content={content}
+      initial={initial ? link : null}
+    />
+  );
+}
+function Calculator({
+  content,
+  initial,
+}: CoffeeRatioCalculatorProps & { initial: ReturnType<typeof useBrewLink> }) {
+  const en = content.lang === "en";
+  const defaultMethod =
+    content.methods.find((m) => m.id === initial?.method) ?? content.methods[0];
   const [methodId, setMethodId] = useState(defaultMethod.id);
-  const [input, setInput] = useState<BrewInput>({
-    field: "coffee",
-    value: "15.0",
-  });
-  const [ratio, setRatio] = useState(String(defaultMethod.ratio));
+  const [input, setInput] = useState<BrewInput>(
+    initial?.input ?? {
+      field: "coffee",
+      value: "15.0",
+    },
+  );
+  const [ratio, setRatio] = useState(
+    String(initial?.ratio ?? defaultMethod.ratio),
+  );
+
   const { coffee, water, validRatio, amountError, valid } = calculateBrew(
     input,
     Number(ratio),
@@ -66,7 +88,7 @@ export default function CoffeeRatioCalculator({
         activeMethod.label,
         coffee + " g " + labels.coffeeLabel.toLowerCase(),
         water + " g " + labels.waterLabel.toLowerCase(),
-        "1:" + Number(ratio),
+        "1:" + ratioText(Number(ratio)),
       ].join(" · ")
     : "";
   const [announcement, setAnnouncement] = useState(summary);
@@ -76,6 +98,7 @@ export default function CoffeeRatioCalculator({
   }, [summary]);
 
   function selectMethod(method: typeof defaultMethod) {
+    if (method.id === methodId) return;
     setMethodId(method.id);
     setRatio(String(method.ratio));
     const next = calculateBrew(input, method.ratio);
@@ -192,13 +215,21 @@ export default function CoffeeRatioCalculator({
               onChange={(event) => setRatio(event.target.value)}
               step="any"
               type="number"
-              value={ratio}
+              value={
+                initial && ratio === String(initial.ratio)
+                  ? ratioText(initial.ratio)
+                  : ratio
+              }
             />
           </span>
           <span
             id="ratio-hint"
             className="block mt-2 font-body-md text-sm text-ink"
           >
+            {validRatio &&
+              (en
+                ? ratioText(Number(ratio)) + " g of water per gram of coffee. "
+                : ratioText(Number(ratio)) + " g de agua por gramo de café. ")}
             {content.calculator.ratioHint}
           </span>
           {!validRatio ? (
@@ -212,6 +243,14 @@ export default function CoffeeRatioCalculator({
           ) : null}
         </label>
 
+        <button
+          type="button"
+          className="reset-ratio underline"
+          onClick={() => setRatio(String(activeMethod.ratio))}
+        >
+          {en ? "Reset ratio to " : "Restablecer proporción a "}1:
+          {activeMethod.ratio}
+        </button>
         <div className="space-y-3">
           <span role="status" aria-atomic="true" className="sr-only">
             {announcement === summary ? announcement : ""}
@@ -220,6 +259,23 @@ export default function CoffeeRatioCalculator({
             <>
               <h2 className="font-h3 text-h3 text-ink">{labels.resultTitle}</h2>
               <p className="font-body-lg text-body-lg text-ink">{summary}</p>
+              <a
+                className="timed-link underline"
+                href={
+                  activeMethod.recipePath +
+                  "?" +
+                  new URLSearchParams({
+                    method: methodId,
+                    coffee,
+                    water,
+                    field: input.field,
+                    ratio,
+                  }) +
+                  "#steps"
+                }
+              >
+                {en ? "View timed steps" : "Ver pasos con tiempos"}
+              </a>
               <CopyRecipe
                 key={summary}
                 summary={summary}

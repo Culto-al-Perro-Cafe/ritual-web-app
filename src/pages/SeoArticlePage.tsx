@@ -1,3 +1,5 @@
+import { scalePour } from "../lib/brew";
+import { useBrewLink, ratioText } from "../lib/useBrewLink";
 import { brewSteps } from "./brewSteps";
 import { getAuthor, type AuthorId } from "../seo/authors";
 import ArticleHelpfulFeedback from "../components/ArticleHelpfulFeedback";
@@ -46,6 +48,19 @@ export default function SeoArticlePage({ article }: SeoArticlePageProps) {
 
   const en = locale === "en";
   const brew = brewSteps[article.path];
+  const link = useBrewLink();
+  const scaled = link && link.method === brew?.method ? link : null;
+  const total = brew?.steps[brew.steps.length - 1][1] ?? 0;
+  const query = brew
+    ? new URLSearchParams({
+        method: brew.method,
+        coffee: String(scaled?.coffee ?? brew.coffee),
+        water: String(scaled?.water ?? total),
+        ...(scaled
+          ? { ratio: String(scaled.ratio), field: scaled.input.field }
+          : {}),
+      })
+    : null;
   return (
     <article className="reading max-w-5xl mx-auto px-6 py-xl space-y-8">
       <header className="border-b-3 border-ink pb-10 space-y-5">
@@ -77,7 +92,11 @@ export default function SeoArticlePage({ article }: SeoArticlePageProps) {
               <dt className="font-label-bold text-label-bold uppercase text-brand-roast">
                 {detail.label}
               </dt>
-              <dd className="font-h3 text-h3 text-ink mt-2">{detail.value}</dd>
+              <dd className="font-h3 text-h3 text-ink mt-2">
+                {scaled && detail.label === "Ratio"
+                  ? "1:" + ratioText(scaled.ratio)
+                  : detail.value}
+              </dd>
             </div>
           ))}
         </dl>
@@ -92,7 +111,10 @@ export default function SeoArticlePage({ article }: SeoArticlePageProps) {
             </a>
           )}
           {article.relatedCalculator && (
-            <a href={article.relatedCalculator.href} className="underline">
+            <a
+              href={article.relatedCalculator.href + (query ? "?" + query : "")}
+              className="underline"
+            >
               {article.relatedCalculator.label}
             </a>
           )}
@@ -101,9 +123,17 @@ export default function SeoArticlePage({ article }: SeoArticlePageProps) {
       {brew && (
         <section id="steps" tabIndex={-1}>
           <h2 className="font-h2 text-h2">
-            {en ? "Brew with" : "Prepara con"} {brew.coffee} g{" "}
+            {en ? "Brew with" : "Prepara con"} {scaled?.coffee ?? brew.coffee} g{" "}
             {en ? "of coffee" : "de café"}
           </h2>
+          {brew.method === "v60" && (
+            <p>
+              <strong>{en ? "Before starting" : "Antes de empezar"}</strong> ·{" "}
+              {en
+                ? "Heat water to 92–96 °C. Rinse the filter, discard the rinse water, add the grounds and zero the scale."
+                : "Calienta el agua a 92–96 °C. Enjuaga el filtro, desecha el agua del enjuague, agrega el café y pon la báscula en cero."}
+            </p>
+          )}
           <p>
             {en
               ? "Keep the scale running. Each weight includes the water already poured."
@@ -126,7 +156,9 @@ export default function SeoArticlePage({ article }: SeoArticlePageProps) {
                 <tr key={time}>
                   <th scope="row">{i + 1}</th>
                   <td>{time}</td>
-                  <td>{water} g</td>
+                  <td>
+                    {scaled ? scalePour(water, total, scaled.water) : water} g
+                  </td>
                   <td>{en ? enAction : esAction}</td>
                 </tr>
               ))}
@@ -135,6 +167,13 @@ export default function SeoArticlePage({ article }: SeoArticlePageProps) {
         </section>
       )}
       <div className="guide-prose space-y-10">
+        {scaled && (
+          <p className="font-bold">
+            {en
+              ? "The table uses your amounts. The guide below describes the original recipe."
+              : "La tabla usa tus cantidades. La guía explica la receta original."}
+          </p>
+        )}
         {article.sections.map((section) => (
           <section className="space-y-4" key={section.title}>
             <h2 className="font-h2 text-h2 leading-tight text-ink">

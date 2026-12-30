@@ -37,10 +37,10 @@ export default function PrivacyPolicy({ en = false }) {
         <h1 className="font-h1 text-[48px] md:text-[64px] leading-none uppercase text-ink">
           {en ? "Privacy policy" : "Política de Privacidad"}
         </h1>
-        <p className="font-body-lg text-body-lg text-ink">
+        <p className="font-body-lg text-body-lg text-ink text-pretty">
           {en
             ? "This policy explains how Ritual Café handles information and protects your privacy in the app."
-            : "En Ritual Café respetamos tu privacidad. Esta política explica de forma clara qué información manejamos y cómo protegemos tu experiencia dentro de la app."}
+            : "Esta política explica qué información maneja Ritual Café y cómo protege tu privacidad en la aplicación."}
         </p>
       </div>
 

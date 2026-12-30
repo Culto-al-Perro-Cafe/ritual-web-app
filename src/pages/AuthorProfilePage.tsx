@@ -22,24 +22,37 @@ export default function AuthorProfilePage({ en = false }) {
       <section className="grid grid-cols-1 md:grid-cols-[0.8fr_1.2fr] gap-lg items-start">
         <div className="bg-brand-white border-2 border-ink shadow-hard p-5">
           <p className="font-label-bold text-label-bold uppercase text-brand-roast">
-            {en ? "Role" : "Cargo"}
+            {en ? "Brewing guides" : "Guías de preparación"}
           </p>
-          <p className="font-h3 text-h3 text-ink mt-2">
-            CEO, Culto al Perro Café
-          </p>
+          <nav
+            className="author-guides"
+            aria-label={en ? "Jose’s guides" : "Guías de Jose"}
+          >
+            <a href={en ? "/recipes/v60" : "/recetas/v60"}>V60</a>
+            <a href={en ? "/recipes/aeropress-recipe" : "/recetas/aeropress"}>
+              AeroPress
+            </a>
+            <a href={en ? "/recipes/french-press" : "/recetas/prensa-francesa"}>
+              {en ? "French press" : "Prensa francesa"}
+            </a>
+            <a href={en ? "/guides/ratios" : "/guias/proporciones-molienda"}>
+              {en ? "Ratios and grind" : "Proporciones y molienda"}
+            </a>
+          </nav>
         </div>
 
         <div className="space-y-4">
-          <h2 className="font-h2 text-h2 leading-tight text-ink">Sobre Jose</h2>
+          <h2 className="font-h2 text-h2 leading-tight text-ink">
+            {en ? "About Jose" : "Sobre Jose"}
+          </h2>
           <p className="font-body-md text-body-md text-ink leading-8">
             {en ? (
-              "Jose Salcido leads Culto al Perro Café and writes about recipes, ratios, grind size and repeatable brewing routines."
+              "Jose writes about recipes, ratios, grind size and repeatable brewing routines."
             ) : (
               <>
-                Jose Salcido dirige Culto al Perro Café y escribe sobre recetas,
-                proporciones, molienda y rutinas de preparación para ayudar a
-                que el café diario sea mas claro, repetible y fácil de
-                disfrutar.
+                Jose escribe sobre recetas, proporciones, molienda y rutinas de
+                preparación para ayudar a que el café diario sea más claro,
+                repetible y fácil de disfrutar.
               </>
             )}
           </p>

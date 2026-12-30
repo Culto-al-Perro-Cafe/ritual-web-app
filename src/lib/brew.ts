@@ -22,3 +22,24 @@ export function calculateBrew(input: BrewInput, ratio: number) {
     valid,
   };
 }
+
+export function scalePour(pour: number, originalTotal: number, target: string) {
+  if (pour === originalTotal) return target;
+  const grams = (pour / originalTotal) * Number(target);
+  return String(Number(grams < 1 ? grams.toPrecision(2) : grams.toFixed(1)));
+}
+
+export function parseBrewLink(search: string) {
+  const params = new URLSearchParams(search);
+  const method = params.get("method");
+  const field = params.get("field") === "water" ? "water" : "coffee";
+  const value = params.get(field) ?? "";
+  const input: BrewInput = { field, value };
+  const ratio =
+    Number(params.get("ratio")) ||
+    Number(params.get("water")) / Number(params.get("coffee"));
+  const result = calculateBrew(input, ratio);
+  if (!method || !result.valid || !/^\d*\.?\d+(e[+-]?\d+)?$/i.test(value))
+    return null;
+  return { method, input, ratio, ...result };
+}

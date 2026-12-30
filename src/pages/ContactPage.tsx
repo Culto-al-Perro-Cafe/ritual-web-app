@@ -67,7 +67,29 @@ export default function ContactPage({ en = false }) {
     return isSending || !name.trim() || !email.trim() || !message.trim();
   }, [isSending, name, email, message]);
 
+  const [touched, setTouched] = useState<Record<string, boolean>>({});
+  const errors = {
+    name:
+      touched.name && !name.trim()
+        ? en
+          ? "Enter your name."
+          : "Escribe tu nombre."
+        : null,
+    email:
+      touched.email && !email.trim()
+        ? en
+          ? "Enter your email address."
+          : "Escribe tu correo electrónico."
+        : null,
+    message:
+      touched.message && !message.trim()
+        ? en
+          ? "Write a message before sending."
+          : "Escribe un mensaje antes de enviarlo."
+        : null,
+  };
   function resetForm() {
+    setTouched({});
     setName("");
     setEmail("");
     setTopic(ALLOWED_TOPICS[0]);
@@ -250,6 +272,9 @@ export default function ContactPage({ en = false }) {
                 {en ? "Name" : "Nombre"}
               </label>
               <input
+                onBlur={() => setTouched((prev) => ({ ...prev, name: true }))}
+                aria-invalid={!!errors.name}
+                aria-describedby={errors.name ? "name-error" : undefined}
                 id="name"
                 type="text"
                 required
@@ -258,6 +283,15 @@ export default function ContactPage({ en = false }) {
                 value={name}
                 onChange={(event) => setName(event.target.value)}
               />
+              {errors.name && (
+                <p
+                  id="name-error"
+                  role="alert"
+                  className="text-error font-bold"
+                >
+                  {errors.name}
+                </p>
+              )}
             </div>
 
             <div>
@@ -268,6 +302,9 @@ export default function ContactPage({ en = false }) {
                 {en ? "Email" : "Correo"}
               </label>
               <input
+                onBlur={() => setTouched((prev) => ({ ...prev, email: true }))}
+                aria-invalid={!!errors.email}
+                aria-describedby={errors.email ? "email-error" : undefined}
                 id="email"
                 type="email"
                 required
@@ -276,6 +313,15 @@ export default function ContactPage({ en = false }) {
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
               />
+              {errors.email && (
+                <p
+                  id="email-error"
+                  role="alert"
+                  className="text-error font-bold"
+                >
+                  {errors.email}
+                </p>
+              )}
             </div>
 
             <div>
@@ -315,6 +361,11 @@ export default function ContactPage({ en = false }) {
                 {en ? "Message" : "Mensaje"}
               </label>
               <textarea
+                onBlur={() =>
+                  setTouched((prev) => ({ ...prev, message: true }))
+                }
+                aria-invalid={!!errors.message}
+                aria-describedby={errors.message ? "message-error" : undefined}
                 id="message"
                 required
                 rows={6}
@@ -323,6 +374,15 @@ export default function ContactPage({ en = false }) {
                 value={message}
                 onChange={(event) => setMessage(event.target.value)}
               />
+              {errors.message && (
+                <p
+                  id="message-error"
+                  role="alert"
+                  className="text-error font-bold"
+                >
+                  {errors.message}
+                </p>
+              )}
             </div>
 
             <div>
@@ -348,7 +408,7 @@ export default function ContactPage({ en = false }) {
                 className="font-body-md text-body-md mt-2"
               >
                 {en
-                  ? "Up to " + MAX_FILES + " JPG or PNG images, 500 KB each."
+                  ? "Up to " + MAX_FILES + " JPGs or PNGs, 500 KB each."
                   : "Máximo " +
                     MAX_FILES +
                     " archivos JPG o PNG de 500 KB cada uno."}

@@ -639,3 +639,34 @@ footer a:not(.wordmark):is(:hover, :focus-visible) {
     clip-path: inset(50%);
   }
 }
+.inner .calculator .reset-ratio,
+.timed-link,
+.author-guides a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--red);
+  font-weight: 800;
+  text-decoration: underline;
+}
+.inner .calculator .reset-ratio {
+  margin: 0 auto;
+  font-size: 0.95rem;
+}
+.inner .calculator .reset-ratio:focus-visible {
+  outline-offset: 0;
+}
+#attachment-hint {
+  text-wrap: pretty;
+}
+.inner .calculator fieldset button {
+  overflow-wrap: normal;
+}
+@media (max-width: 420px) {
+  .inner .calculator fieldset .grid {
+    grid-template-columns: 0.7fr 1.2fr 1.1fr;
+  }
+  .inner .calculator fieldset button {
+    padding: 0.25rem;
+  }
+}
