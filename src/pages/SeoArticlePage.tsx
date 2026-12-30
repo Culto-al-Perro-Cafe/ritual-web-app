@@ -1,6 +1,8 @@
+import { useState } from "react";
+import BatchSize from "../components/BatchSize";
 import { scalePour } from "../lib/brew";
-import { useBrewLink, ratioText } from "../lib/useBrewLink";
-import { brewSteps } from "./brewSteps";
+import { useBrewLink, useRememberBrew, ratioText } from "../lib/useBrewLink";
+import { brewSteps, planFor } from "./brewSteps";
 import { getAuthor, type AuthorId } from "../seo/authors";
 import ArticleHelpfulFeedback from "../components/ArticleHelpfulFeedback";
 
@@ -51,9 +53,20 @@ export default function SeoArticlePage({ article }: SeoArticlePageProps) {
   const link = useBrewLink();
   const scaled = link && link.method === brew?.method ? link : null;
   const total = brew?.steps[brew.steps.length - 1][1] ?? 0;
+  const [changedCapacity, setChangedCapacity] = useState(false);
+  const [capacity, setCapacity] = useState(scaled?.capacity ?? "");
+  const plan = brew
+    ? planFor(
+        article.path,
+        scaled?.coffee ?? String(brew.coffee),
+        scaled?.water ?? String(total),
+        capacity,
+      )
+    : null;
   const query = brew
     ? new URLSearchParams({
         method: brew.method,
+        ...(capacity ? { capacity } : {}),
         coffee: String(scaled?.coffee ?? brew.coffee),
         water: String(scaled?.water ?? total),
         ...(scaled
@@ -61,6 +74,7 @@ export default function SeoArticlePage({ article }: SeoArticlePageProps) {
           : {}),
       })
     : null;
+  useRememberBrew((scaled || changedCapacity) && query ? query.toString() : "");
   return (
     <article className="reading max-w-5xl mx-auto px-6 py-xl space-y-8">
       <header className="border-b-3 border-ink pb-10 space-y-5">
@@ -68,7 +82,19 @@ export default function SeoArticlePage({ article }: SeoArticlePageProps) {
           {article.title}
         </h1>
         <p className="font-body-lg text-body-lg text-ink max-w-3xl">
-          {article.intro}
+          {scaled
+            ? en
+              ? "Your brew uses " +
+                scaled.coffee +
+                " g of coffee and " +
+                scaled.water +
+                " g of water in total."
+              : "Tu preparación lleva " +
+                scaled.coffee +
+                " g de café y " +
+                scaled.water +
+                " g de agua en total."
+            : article.intro}
         </p>
         <p className="font-label-bold text-label-bold uppercase text-ink">
           {article.bylinePrefix ?? "Por"}{" "}
@@ -120,12 +146,38 @@ export default function SeoArticlePage({ article }: SeoArticlePageProps) {
           )}
         </nav>
       </div>
-      {brew && (
+      {brew && plan && (
         <section id="steps" tabIndex={-1}>
           <h2 className="font-h2 text-h2">
-            {en ? "Brew with" : "Prepara con"} {scaled?.coffee ?? brew.coffee} g{" "}
+            {en ? "Brew with" : "Prepara con"} {plan.coffee} g{" "}
             {en ? "of coffee" : "de café"}
+            {plan.count > 1 ? (en ? " per batch" : " por tanda") : ""}
           </h2>
+          {(capacity ||
+            Number(scaled?.water) > total ||
+            brew.method === "aeropress") && (
+            <BatchSize
+              en={en}
+              plan={plan}
+              value={capacity}
+              onChange={(value) => {
+                setChangedCapacity(true);
+                setCapacity(value);
+              }}
+            />
+          )}
+          {brew.method !== "v60" && (
+            <p>
+              <strong>{en ? "Before starting" : "Antes de empezar"}</strong> ·{" "}
+              {brew.method === "aeropress"
+                ? en
+                  ? "Heat water to 92–94 °C. Fit the paper filter, stand the AeroPress on a sturdy mug, add medium-fine grounds and zero the scale."
+                  : "Calienta el agua a 92–94 °C. Coloca el filtro de papel y apoya la AeroPress sobre una taza resistente. Añade café de molienda media fina y pon la báscula en cero."
+                : en
+                  ? "Heat water to 92–95 °C. Remove the plunger, add coarse grounds to the press and zero the scale."
+                  : "Calienta el agua a 92–95 °C. Retira el émbolo, añade café de molienda gruesa a la prensa y pon la báscula en cero."}
+            </p>
+          )}
           {brew.method === "v60" && (
             <p>
               <strong>{en ? "Before starting" : "Antes de empezar"}</strong> ·{" "}
@@ -156,9 +208,7 @@ export default function SeoArticlePage({ article }: SeoArticlePageProps) {
                 <tr key={time}>
                   <th scope="row">{i + 1}</th>
                   <td>{time}</td>
-                  <td>
-                    {scaled ? scalePour(water, total, scaled.water) : water} g
-                  </td>
+                  <td>{scalePour(water, total, plan.water)} g</td>
                   <td>{en ? enAction : esAction}</td>
                 </tr>
               ))}

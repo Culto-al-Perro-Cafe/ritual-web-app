@@ -1,3 +1,4 @@
+import { useBrewSuffix } from "../lib/useBrewLink";
 import { posthog } from "../lib/posthog";
 
 export default function Footer({
@@ -7,6 +8,7 @@ export default function Footer({
   en: boolean;
   alternate: string;
 }) {
+  const suffix = useBrewSuffix();
   const groups = en
     ? [
         {
@@ -23,7 +25,7 @@ export default function Footer({
           links: [
             ["/coffee-brewing-app", "The app"],
             ["/coffee-to-water-ratio-calculator", "Calculator"],
-            ["/en/blog", "Blog"],
+            ["/en/blog", "Recipes & guides"],
           ],
         },
         {
@@ -49,7 +51,7 @@ export default function Footer({
           links: [
             ["/es/app-para-preparar-cafe", "La app"],
             ["/calculadora-cafe-agua", "Calculadora"],
-            ["/blog", "Blog"],
+            ["/blog", "Recetas y guías"],
           ],
         },
         {
@@ -86,7 +88,11 @@ export default function Footer({
           ))}
         </nav>
       ))}
-      <a className="footer-language" href={alternate} lang={en ? "es" : "en"}>
+      <a
+        className="footer-language"
+        href={alternate + suffix}
+        lang={en ? "es" : "en"}
+      >
         {en ? "Español" : "English"}
       </a>
     </footer>

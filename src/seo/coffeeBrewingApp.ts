@@ -22,7 +22,7 @@ export type CoffeeBrewingAppContent = {
   keywords: string[];
   hero: { h1: string; subheadline: string };
   recipe: string;
-  pours: [string, string][];
+  pours: [string, string, string][];
   journal: { title: string; note: string; next: string };
   faqTitle: string;
   groups: FaqGroup[];
@@ -57,11 +57,16 @@ export const coffeeBrewingAppContent: Record<
       subheadline:
         "Choose a recipe, scale your coffee or water amount, and follow a calm guided timer for V60, AeroPress, French press, and espresso.",
     },
-    recipe: "Morning V60",
+    recipe: "V60 Balanced",
     pours: [
-      ["45 g", "Wet all the grounds and wait for the bloom."],
-      ["150 g", "Pour in small circles until the scale reads 150 g."],
-      ["240 g", "Finish the last pour and let the coffee drain."],
+      [
+        "0:00",
+        "41 g",
+        "Wet the grounds from the center out and let them bloom.",
+      ],
+      ["0:45", "108 g", "Pour in small, steady circles."],
+      ["1:39", "180 g", "Keep the stream away from the paper."],
+      ["2:24", "240 g", "Finish pouring and let the coffee drain until 3:00."],
     ],
     journal: {
       title: "Keep a note for tomorrow",
@@ -132,14 +137,20 @@ export const coffeeBrewingAppContent: Record<
       subheadline:
         "Elige una receta, escala la cantidad de café o agua y sigue un temporizador guiado para V60, AeroPress, prensa francesa y espresso.",
     },
-    recipe: "V60 de la mañana",
+    recipe: "V60 equilibrada",
     pours: [
-      ["45 g", "Moja todo el café y espera a que termine la preinfusión."],
       [
-        "150 g",
-        "Vierte en círculos pequeños hasta que la báscula marque 150 g.",
+        "0:00",
+        "41 g",
+        "Moja el café desde el centro hacia afuera y deja que se expanda.",
       ],
-      ["240 g", "Termina el último vertido y deja que el café se filtre."],
+      ["0:45", "108 g", "Vierte en círculos pequeños y constantes."],
+      ["1:39", "180 g", "Mantén el chorro alejado del papel."],
+      [
+        "2:24",
+        "240 g",
+        "Termina de verter y deja filtrar hasta el minuto 3:00.",
+      ],
     ],
     journal: {
       title: "Deja una nota para mañana",

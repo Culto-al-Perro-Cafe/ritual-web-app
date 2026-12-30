@@ -30,13 +30,16 @@ export default function CoffeeBrewingAppPage({
           </p>
           <h3>
             {en
-              ? "Pour to these scale readings"
-              : "Vierte hasta llegar a estos pesos"}
+              ? "At each cue, pour to this weight"
+              : "Con cada aviso, vierte hasta este peso"}
           </h3>
           <ol>
-            {pours.map(([grams, action]) => (
+            {pours.map(([time, grams, action]) => (
               <li key={grams}>
-                <strong>{grams}</strong>
+                <strong>
+                  <span>{time}</span>
+                  {grams}
+                </strong>
                 {action}
               </li>
             ))}

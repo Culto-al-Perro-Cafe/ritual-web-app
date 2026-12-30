@@ -106,10 +106,10 @@ export const englishGuides = [
     "Coffee ratios and grind size",
     "Learn how much water to use and how to adjust your grinder when coffee tastes sour, bitter or weak.",
     [
-      ["Topic", "Extraction"],
       ["Starting ratio", "1:16"],
+      ["Coffee", "20 g"],
+      ["Water", "320 g"],
       ["Adjust", "Grind"],
-      ["Measure", "Grams"],
     ],
     [
       [
@@ -118,7 +118,7 @@ export const englishGuides = [
       ],
       [
         "Choose a starting point",
-        "Start with 1:15 for a fuller French press or AeroPress and 1:16 for a V60. For a lighter drink try 1:17. Keep a record of the weights so you can repeat the cup.",
+        "Start with 1:15 for French press, 15 g of coffee and 230 g of water for AeroPress, or 1:16 for V60. For a lighter drink try 1:17. Keep a record of the weights so you can repeat the cup.",
       ],
       [
         "Match the grind to your brewer",

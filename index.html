@@ -38,6 +38,15 @@
 </head>
 
 <body class="font-body-md text-body-md min-h-screen flex flex-col bg-brand-ivory text-brand-ink">
+  <!-- Static pages contain the base recipe. Keep it hidden for custom brews. -->
+  <div id="brew-loading" role="status" hidden></div>
+  <script>
+    if (new URLSearchParams(location.search).has("method")) {
+      const message = document.getElementById("brew-loading");
+      message.textContent = document.documentElement.lang.startsWith("en") ? "Loading your recipe…" : "Cargando tu receta…";
+      message.hidden = false;
+    }
+  </script>
   <div id="root" class="flex-grow flex flex-col"></div>
   <script type="module" src="/src/main.tsx"></script>
 </body>

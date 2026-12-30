@@ -1,3 +1,4 @@
+import { batchPlan } from "../lib/brew";
 type Step = [time: string, totalWater: number, es: string, en: string];
 type Brew = { method: string; coffee: number; steps: Step[] };
 
@@ -94,3 +95,18 @@ export const brewSteps: Partial<Record<string, Brew>> = {
   "/recetas/aeropress": aeropress,
   "/recipes/aeropress-recipe": aeropress,
 };
+
+export function planFor(
+  path: string,
+  coffee: string,
+  water: string,
+  capacity: string,
+) {
+  const steps = brewSteps[path]!.steps;
+  const base = steps[steps.length - 1][1];
+  const limit =
+    Number(capacity) >= 1 && Number.isFinite(Number(capacity))
+      ? Number(capacity)
+      : base;
+  return { ...batchPlan(coffee, water, limit), base };
+}

@@ -670,3 +670,48 @@ footer a:not(.wordmark):is(:hover, :focus-visible) {
     padding: 0.25rem;
   }
 }
+#brew-loading:not([hidden]) ~ #root {
+  display: none;
+}
+#brew-loading {
+  margin: auto;
+  padding: 3rem 1rem;
+  color: var(--red);
+  font-weight: 800;
+}
+.inner img.missing-photo.border-2 {
+  border-radius: 3px;
+}
+.sample-brew li strong {
+  font-variant-numeric: tabular-nums;
+}
+.sample-brew li strong span {
+  display: block;
+  color: #ffc47f;
+}
+.batch {
+  padding: 1rem 0;
+  border-block: 1px solid var(--line);
+  margin-block: 1rem;
+}
+.batch label {
+  display: block;
+}
+.batch input {
+  display: block;
+  background: var(--cream);
+  padding: 0.6rem;
+  border: 1px solid var(--line);
+  width: 7rem;
+  max-width: 100%;
+  margin: 0.5rem 0;
+}
+.inner .batch p {
+  font-size: 1rem;
+  line-height: 1.45;
+  margin-top: 0.5rem;
+}
+.batch [role="status"] {
+  font-weight: 800;
+  color: var(--red);
+}

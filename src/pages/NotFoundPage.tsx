@@ -85,7 +85,7 @@ export default function NotFoundPage({ en = false }) {
       <div className="relative bg-brand-sand border-3 border-ink shadow-hard h-[360px] md:h-[480px] flex items-center justify-center p-4 transform lg:translate-x-4 lg:translate-y-4">
         <img
           alt={en ? "V60 on a scale" : "V60 sobre una báscula"}
-          className="w-full h-full object-cover border-2 border-ink filter grayscale contrast-125"
+          className="missing-photo w-full h-full object-cover border-2 border-ink filter grayscale contrast-125"
           src={v60Image}
         />
         <div className="absolute -bottom-6 left-4 md:-left-6 bg-brand-roast text-white px-4 py-2 border-2 border-ink shadow-hard font-label-bold text-label-bold uppercase">

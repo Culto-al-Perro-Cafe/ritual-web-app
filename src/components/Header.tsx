@@ -1,3 +1,4 @@
+import { useBrewSuffix } from "../lib/useBrewLink";
 import { useEffect, useRef } from "react";
 import { FiMenu } from "react-icons/fi";
 import { posthog } from "../lib/posthog";
@@ -11,6 +12,7 @@ export default function Header({
   locale: "en" | "es";
   alternate?: string;
 }) {
+  const suffix = useBrewSuffix();
   const en = locale === "en";
   const home = en ? "/en" : "/";
   const menu = useRef<HTMLDetailsElement>(null);
@@ -38,7 +40,7 @@ export default function Header({
       en ? "/coffee-to-water-ratio-calculator" : "/calculadora-cafe-agua",
       en ? "Calculator" : "Calculadora",
     ],
-    [en ? "/en/blog" : "/blog", "Blog"],
+    [en ? "/en/blog" : "/blog", en ? "Recipes & guides" : "Recetas y guías"],
     [en ? "/en/contact" : "/contact", en ? "Contact" : "Contacto"],
   ];
   const items = links.map(([href, label]) => (
@@ -47,7 +49,10 @@ export default function Header({
     </a>
   ));
   const language = (
-    <a href={alternate || (en ? "/" : "/en")} lang={en ? "es" : "en"}>
+    <a
+      href={(alternate || (en ? "/" : "/en")) + suffix}
+      lang={en ? "es" : "en"}
+    >
       {en ? "ES" : "EN"}
     </a>
   );

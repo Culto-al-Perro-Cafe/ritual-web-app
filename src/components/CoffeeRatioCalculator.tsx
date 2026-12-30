@@ -1,4 +1,6 @@
-import { useBrewLink, ratioText } from "../lib/useBrewLink";
+import BatchSize from "./BatchSize";
+import { planFor } from "../pages/brewSteps";
+import { useRememberBrew, useBrewLink, ratioText } from "../lib/useBrewLink";
 import { calculateBrew, type BrewInput } from "../lib/brew";
 import { FiCopy, FiCheck } from "react-icons/fi";
 import { useState, useEffect } from "react";
@@ -49,19 +51,9 @@ export default function CoffeeRatioCalculator({
   content,
 }: CoffeeRatioCalculatorProps) {
   const link = useBrewLink();
-  const initial = content.methods.find((m) => m.id === link?.method);
-  return (
-    <Calculator
-      key={initial?.id ?? "default"}
-      content={content}
-      initial={initial ? link : null}
-    />
-  );
-}
-function Calculator({
-  content,
-  initial,
-}: CoffeeRatioCalculatorProps & { initial: ReturnType<typeof useBrewLink> }) {
+  const initial = content.methods.some((m) => m.id === link?.method)
+    ? link
+    : null;
   const en = content.lang === "en";
   const defaultMethod =
     content.methods.find((m) => m.id === initial?.method) ?? content.methods[0];
@@ -82,6 +74,19 @@ function Calculator({
   );
   const activeMethod =
     content.methods.find((method) => method.id === methodId) ?? defaultMethod;
+  const [capacity, setCapacity] = useState(initial?.capacity ?? "");
+  const plan = planFor(activeMethod.recipePath, coffee, water, capacity);
+  const query = valid
+    ? new URLSearchParams({
+        method: methodId,
+        coffee,
+        water,
+        field: input.field,
+        ratio,
+        ...(capacity ? { capacity } : {}),
+      }).toString()
+    : "";
+  useRememberBrew(query);
   const labels = content.calculator;
   const summary = valid
     ? [
@@ -91,6 +96,17 @@ function Calculator({
         "1:" + ratioText(Number(ratio)),
       ].join(" · ")
     : "";
+  const copiedRecipe =
+    plan.count > 1
+      ? summary +
+        " · " +
+        plan.count +
+        (en ? " batches of " : " tandas de ") +
+        plan.coffee +
+        (en ? " g coffee + " : " g de café + ") +
+        plan.water +
+        (en ? " g water" : " g de agua")
+      : summary;
   const [announcement, setAnnouncement] = useState(summary);
   useEffect(() => {
     const timer = window.setTimeout(() => setAnnouncement(summary), 400);
@@ -99,6 +115,7 @@ function Calculator({
 
   function selectMethod(method: typeof defaultMethod) {
     if (method.id === methodId) return;
+    setCapacity("");
     setMethodId(method.id);
     setRatio(String(method.ratio));
     const next = calculateBrew(input, method.ratio);
@@ -216,8 +233,9 @@ function Calculator({
               step="any"
               type="number"
               value={
-                initial && ratio === String(initial.ratio)
-                  ? ratioText(initial.ratio)
+                ratio === String(activeMethod.ratio) ||
+                (initial && ratio === String(initial.ratio))
+                  ? ratioText(Number(ratio))
                   : ratio
               }
             />
@@ -249,7 +267,7 @@ function Calculator({
           onClick={() => setRatio(String(activeMethod.ratio))}
         >
           {en ? "Reset ratio to " : "Restablecer proporción a "}1:
-          {activeMethod.ratio}
+          {ratioText(activeMethod.ratio)}
         </button>
         <div className="space-y-3">
           <span role="status" aria-atomic="true" className="sr-only">
@@ -259,30 +277,32 @@ function Calculator({
             <>
               <h2 className="font-h3 text-h3 text-ink">{labels.resultTitle}</h2>
               <p className="font-body-lg text-body-lg text-ink">{summary}</p>
+              {(Number(water) > plan.base ||
+                !!capacity ||
+                activeMethod.id === "aeropress") && (
+                <BatchSize
+                  en={en}
+                  plan={plan}
+                  value={capacity}
+                  onChange={setCapacity}
+                />
+              )}
               <a
                 className="timed-link underline"
-                href={
-                  activeMethod.recipePath +
-                  "?" +
-                  new URLSearchParams({
-                    method: methodId,
-                    coffee,
-                    water,
-                    field: input.field,
-                    ratio,
-                  }) +
-                  "#steps"
-                }
+                href={activeMethod.recipePath + "?" + query + "#steps"}
               >
                 {en ? "View timed steps" : "Ver pasos con tiempos"}
               </a>
               <CopyRecipe
-                key={summary}
-                summary={summary}
+                key={copiedRecipe}
+                summary={copiedRecipe}
                 en={content.lang === "en"}
               />
             </>
           )}
+          <a className="timed-link underline" href={en ? "/en/blog" : "/blog"}>
+            {en ? "All recipes & guides" : "Todas las recetas y guías"}
+          </a>
           <p className="font-body-md text-body-md leading-7 text-ink">
             {content.calculator.resultBody}
           </p>

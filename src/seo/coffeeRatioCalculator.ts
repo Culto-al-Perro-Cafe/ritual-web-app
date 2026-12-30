@@ -1,3 +1,4 @@
+import {aeroRatio} from "../lib/brew";
 export type CoffeeRatioCalculatorLocale = "en" | "es";
 
 type Method = {
@@ -93,9 +94,9 @@ export const coffeeRatioCalculatorContent: Record<CoffeeRatioCalculatorLocale, C
       },
       {
         id: "aeropress",
-        ratio: 15,
+        ratio: aeroRatio,
         label: "AeroPress",
-        note: "1:15 es una base redonda y dulce para una taza diaria con filtro de papel.",
+        note: "Empieza con 15 g de café y 230 g de agua, como en la receta con filtro de papel.",
         recipePath: "/recetas/aeropress",
         recipeLabel: "Ver receta AeroPress",
       },
@@ -116,7 +117,7 @@ export const coffeeRatioCalculatorContent: Record<CoffeeRatioCalculatorLocale, C
       },
       {
         question: "¿Qué ratio de café y agua debo usar?",
-        answer: "Para filtrados, empieza entre 1:15 y 1:17. V60 suele funcionar bien en 1:16; AeroPress y prensa francesa tienen un punto de partida confiable en 1:15.",
+        answer: "Para filtrados, empieza entre 1:15 y 1:17. V60 suele funcionar bien en 1:16; para AeroPress usa 15 g de café con 230 g de agua y para prensa francesa, 1:15.",
       },
       {
         question: "¿Puedo cambiar el ratio?",
@@ -173,9 +174,9 @@ export const coffeeRatioCalculatorContent: Record<CoffeeRatioCalculatorLocale, C
       },
       {
         id: "aeropress",
-        ratio: 15,
+        ratio: aeroRatio,
         label: "AeroPress",
-        note: "1:15 is a round, sweet starting point for an everyday paper-filtered cup.",
+        note: "Use 15 g of coffee and 230 g of water to match the paper-filter recipe.",
         recipePath: "/recipes/aeropress-recipe",
         recipeLabel: "See the AeroPress recipe",
       },
@@ -196,7 +197,7 @@ export const coffeeRatioCalculatorContent: Record<CoffeeRatioCalculatorLocale, C
       },
       {
         question: "What coffee-to-water ratio should I use?",
-        answer: "For manual brews, start between 1:15 and 1:17. V60 often works well at 1:16, while AeroPress and French press have a dependable 1:15 starting point.",
+        answer: "For manual brews, start between 1:15 and 1:17. V60 often works well at 1:16, French press at 1:15 and AeroPress with 15 g coffee and 230 g water.",
       },
       {
         question: "Can I change the ratio?",

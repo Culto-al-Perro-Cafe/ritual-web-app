@@ -41,5 +41,25 @@ export function parseBrewLink(search: string) {
   const result = calculateBrew(input, ratio);
   if (!method || !result.valid || !/^\d*\.?\d+(e[+-]?\d+)?$/i.test(value))
     return null;
-  return { method, input, ratio, ...result };
+  const capacity = Number(params.get("capacity"));
+  return {
+    method,
+    input,
+    ratio,
+    capacity:
+      Number.isFinite(capacity) && capacity >= 1 ? String(capacity) : "",
+    ...result,
+  };
+}
+
+export const aeroRatio = 230 / 15;
+
+export function batchPlan(coffee: string, water: string, capacity: number) {
+  const count = Math.max(1, Math.ceil(Number(water) / capacity));
+  // Round down so even a full batch never exceeds the stated limit.
+  const portion = (amount: string) =>
+    count === 1
+      ? amount
+      : String(Math.floor((Number(amount) / count) * 100) / 100);
+  return { count, coffee: portion(coffee), water: portion(water) };
 }

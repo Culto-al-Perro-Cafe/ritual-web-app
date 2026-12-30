@@ -20,46 +20,22 @@ export const v60Article: SeoArticle = {
   ],
   sections: [
     {
-      title: "Qué busca esta receta",
+      title: "Molienda y vertido",
       body: [
-        "El objetivo de esta receta V60 es una taza balanceada: acidez clara, dulzor perceptible y un final limpio. La V60 castiga los errores de molienda y vertido más que otros métodos, pero también permite mucha precisión cuando tienes una secuencia simple. Por eso esta receta usa pocos pasos, tiempos faciles de seguir y una proporción que no exige recalcular demasiado.",
-        "La idea no es perseguir una receta perfecta para todos los cafés. Cada origen, proceso, tueste y molino cambia el resultado. Esta guía te da una base sólida para empezar y un criterio para corregir. Si la taza sale agria, amarga, delgada o pesada, no necesitas cambiar todo: normalmente basta con mover molienda, temperatura o tiempo de contacto.",
+        "Empieza con una molienda media fina, un poco más gruesa que la sal de mesa. Nivela el café antes de verter. Si usas un tueste claro, prueba la parte alta del rango de temperatura.",
+        "Mantén la tetera cerca del café y vierte en círculos pequeños. Si el agua se acumula en los bordes, acerca el chorro al centro.",
       ],
     },
     {
-      title: "Equipo e ingredientes",
+      title: "Si sabe agrio o aguado",
       body: [
-        "Necesitas un dripper V60, filtro de papel, jarra o taza resistente al calor, báscula, timer, tetera y café recien molido. Si tienes tetera de cuello de ganso, el control del vertido será más fácil; si no, vierte más lento y evita golpear directamente las paredes del filtro.",
-        "Usa 20 gramos de café y 320 gramos de agua para una taza grande o dos tazas pequeñas. La proporción 1:16 es un punto medio confiable: suficiente concentración para sentir cuerpo, pero con agua suficiente para extraer dulzor y claridad. Si prefieres una taza más intensa, prueba 1:15; si quieres algo más ligero, prueba 1:17.",
+        "Si el agua pasó muy rápido, prueba una molienda más fina. Si la taza sigue ácida, sube un poco la temperatura en la siguiente preparación. Cambia una sola cosa a la vez.",
       ],
     },
     {
-      title: "Molienda, agua y preparación del filtro",
+      title: "Si sabe amargo o deja la boca seca",
       body: [
-        "Muele en un punto medio fino, parecido a sal de mesa un poco gruesa. Si el agua atraviesa demasiado rápido y la taza queda ácida o hueca, muele más fino. Si se atasca, tarda mucho y sabe seca o amarga, muele más grueso. La molienda es el ajuste principal porque cambia el área de contacto y la velocidad de drenado al mismo tiempo.",
-        "Calienta el agua entre 92 y 96 grados Celsius. Para tuestes claros, usa la parte alta del rango; para tuestes más desarrollados, baja un poco. Enjuaga el filtro con agua caliente antes de agregar el café. Esto quita sabor a papel, precalienta el dripper y estabiliza la extracción desde el primer vertido.",
-      ],
-    },
-    {
-      title: "Método paso a paso",
-      body: [
-        "Coloca 20 gramos de café en el filtro, nivela la cama y arranca el timer. Vierte 50 gramos de agua en 10 a 15 segundos para saturar todo el café. Espera hasta el segundo 40. Esta fase, llamada bloom, permite que el café libere gas y ayuda a que los siguientes vertidos extraigan de forma más pareja.",
-        "Del segundo 40 al 1:10, vierte hasta llegar a 160 gramos. Haz círculos pequeños al centro y evita llenar demasiado las paredes. Del 1:20 al 1:50, vierte hasta llegar a 240 gramos. Del 2:00 al 2:25, termina en 320 gramos. Da un movimiento suave al dripper o a la jarra para nivelar la cama y deja drenar.",
-        "El tiempo total ideal debe caer entre 2:45 y 3:15. Si terminas en 2:20 y la taza sabe ácida, muele más fino. Si termina arriba de 3:40 y sabe amarga o astringente, muele más grueso. Mantener los vertidos constantes te permite saber que el cambio viene de la molienda y no de una técnica distinta cada mañana.",
-      ],
-    },
-    {
-      title: "Cómo corregir la taza",
-      body: [
-        "Si el café sabe agrio, salado o muy delgado, probablemente está subextraído. Muele más fino, sube un poco la temperatura o alarga el tiempo total. Cambia una sola variable por preparación para entender que funcionó. La V60 responde rápido a pequeños cambios, así que no necesitas mover el molino demasiado.",
-        "Si el café sabe amargo, seco o raspa la lengua, probablemente está sobreextraído o el drenado fue irregular. Muele más grueso, baja la temperatura si el tueste es oscuro o cuida que el vertido no haga canales en la cama. Una cama plana al final no garantiza una taza perfecta, pero suele indicar que el agua pasó de forma más uniforme.",
-      ],
-    },
-    {
-      title: "Cómo usar Ritual Café con esta receta",
-      body: [
-        "Ritual Café está pensado para quitar carga mental durante la preparación. En lugar de mirar una receta, una báscula y un timer por separado, puedes seguir fases claras con avisos de tiempo. Eso ayuda especialmente en V60, donde 10 o 15 segundos de diferencia entre vertidos cambian la velocidad de drenado.",
-        "Guarda esta receta como base: 20 gramos de café, 320 gramos de agua, bloom a 50 gramos, segundo vertido a 160, tercero a 240 y final a 320. Después ajusta solo molienda y tiempo objetivo según el café que tengas. La repetición es lo que convierte una receta escrita en un ritual confiable.",
+        "Prueba una molienda más gruesa si el filtrado tardó demasiado. Para un tueste oscuro, también puedes bajar la temperatura. Anota qué cambiaste para comparar la siguiente taza.",
       ],
     },
   ],
@@ -159,10 +135,10 @@ export const ratiosGuideArticle: SeoArticle = {
   authorId: "joseSalcido",
   keywords: ["proporciones de café", "molienda de café", "ratio café agua", "extracción de café", "Ritual Café"],
   details: [
-    { label: "Tema", value: "Extracción" },
-    { label: "Base", value: "Ratio" },
+    { label: "Proporción", value: "1:16" },
+    { label: "Café", value: "20 g" },
+    { label: "Agua", value: "320 g" },
     { label: "Ajuste", value: "Molienda" },
-    { label: "Uso", value: "Diario" },
   ],
   sections: [
     {

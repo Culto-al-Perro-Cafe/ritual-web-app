@@ -1,6 +1,12 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { calculateBrew, parseBrewLink, scalePour } from "../src/lib/brew.ts";
+import {
+  aeroRatio,
+  batchPlan,
+  calculateBrew,
+  parseBrewLink,
+  scalePour,
+} from "../src/lib/brew.ts";
 
 test("switching methods keeps the measured water instead of reusing rounded coffee", () => {
   const input = { field: "water", value: "300" };
@@ -61,4 +67,38 @@ test("scaled pours keep the water input and round only intermediate scale readin
   );
   assert.equal(scalePour(320, 320, "400.25"), "400.25");
   assert.equal(parseBrewLink("?method=v60&water=100&coffee=0"), null);
+});
+
+test("AeroPress preset and recipe use the same exact ratio", () => {
+  assert.equal(
+    Number(calculateBrew({ field: "coffee", value: "15" }, aeroRatio).water),
+    230,
+  );
+});
+test("split oversized brews without exceeding usable capacity", () => {
+  assert.deepEqual(batchPlan("30", "450", 230), {
+    count: 2,
+    coffee: "15",
+    water: "225",
+  });
+  assert.deepEqual(batchPlan("30", "450", 450), {
+    count: 1,
+    coffee: "30",
+    water: "450",
+  });
+  const thirds = batchPlan("30", "460", 180);
+  assert.equal(thirds.count, 3);
+  assert.equal(thirds.water, "153.33");
+});
+test("recipe links keep the manual water, ratio and brewer capacity", () => {
+  const brew = parseBrewLink(
+    "?method=aeropress&water=450&field=water&ratio=15&capacity=240",
+  );
+  assert.equal(brew.input.field, "water");
+  assert.equal(brew.water, "450");
+  assert.equal(brew.capacity, "240");
+  assert.equal(
+    parseBrewLink("?method=v60&coffee=20&ratio=16&capacity=-1").capacity,
+    "",
+  );
 });

@@ -1,3 +1,4 @@
+import { ratioText } from "../lib/useBrewLink";
 import { FiChevronDown } from "react-icons/fi";
 import CoffeeRatioCalculator from "../components/CoffeeRatioCalculator";
 import v60Image from "../assets/v60.png";
@@ -64,7 +65,7 @@ export default function CoffeeRatioCalculatorPage({
               key={method.id}
             >
               <p className="font-label-bold text-label-bold uppercase text-brand-roast">
-                1:{method.ratio}
+                1:{ratioText(method.ratio)}
               </p>
               <h3 className="font-h3 text-h3 text-ink">{method.label}</h3>
               <p className="font-body-md text-body-md text-ink leading-7">
