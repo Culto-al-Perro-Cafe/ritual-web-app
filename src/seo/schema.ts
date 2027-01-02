@@ -1,4 +1,4 @@
-import { absoluteUrl } from "./site";
+import { DEFAULT_OG_IMAGE, absoluteUrl } from "./site";
 
 export type SchemaFaq = {
   question: string;
@@ -135,7 +135,7 @@ export function blogPostingSchema(input: BlogPostingSchemaInput) {
     },
     headline: input.title,
     description: input.description,
-    image: input.image ? absoluteUrl(input.image) : absoluteUrl("/og-image.png"),
+    image: input.image ? absoluteUrl(input.image) : absoluteUrl(DEFAULT_OG_IMAGE),
     datePublished: input.datePublished,
     dateModified: input.dateModified,
     inLanguage: input.inLanguage ?? "es",

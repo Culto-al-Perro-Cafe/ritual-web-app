@@ -56,6 +56,9 @@ function buildHead(meta) {
   const description = escapeHtml(meta.description);
   const canonicalUrl = escapeHtml(meta.canonicalUrl);
   const ogImage = escapeHtml(meta.ogImage);
+  const imageAlt = meta.lang === "en"
+    ? "Ritual Café. Prepara café sin batallar. A V60 on a red and cream timer showing 00:30 for the bloom."
+    : "Ritual Café. Prepara café sin batallar. Un V60 sobre un temporizador rojo y crema que marca 00:30 de preinfusión.";
   const ogTitle = escapeHtml(meta.ogTitle ?? meta.title);
   const ogDescription = escapeHtml(meta.ogDescription ?? meta.description);
   const alternateLanguages = meta.alternateLanguages
@@ -85,14 +88,14 @@ function buildHead(meta) {
     `<meta property="og:url" content="${canonicalUrl}" />`,
     `<meta property="og:image" content="${ogImage}" />`,
     `<meta property="og:image:type" content="image/png" />`,
-    `<meta property="og:image:width" content="1024" />`,
-    `<meta property="og:image:height" content="500" />`,
-    `<meta property="og:image:alt" content="Ritual Cafe banner with pour-over coffee illustration." />`,
+    `<meta property="og:image:width" content="1200" />`,
+    `<meta property="og:image:height" content="630" />`,
+    `<meta property="og:image:alt" content="${imageAlt}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${ogTitle}" />`,
     `<meta name="twitter:description" content="${ogDescription}" />`,
     `<meta name="twitter:image" content="${ogImage}" />`,
-    `<meta name="twitter:image:alt" content="Ritual Cafe banner with pour-over coffee illustration." />`,
+    `<meta name="twitter:image:alt" content="${imageAlt}" />`,
     ...structuredData,
   ].join("\n  ");
 }
